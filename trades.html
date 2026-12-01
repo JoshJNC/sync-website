@@ -160,6 +160,24 @@
     .price-box{padding:40px 24px}
     .btn-lg{padding:16px 24px;font-size:1rem}
   }
+
+  /* RING-ME-BACK FORM (same as homepage enquiry form) */
+  .enq-box{background:var(--white);border:1px solid rgba(107,102,96,.16);border-radius:16px;max-width:680px;margin:0 auto;padding:48px 36px;text-align:center}
+  .enq-box h2{font-size:clamp(1.7rem,3.2vw,2.3rem);margin-bottom:12px}
+  .enq-box > p{color:var(--grey);margin-bottom:26px}
+  .form-note{font-size:.85rem;color:var(--grey);margin-top:16px}
+  .form-success{display:none;color:var(--navy);font-weight:500;margin-top:18px}
+
+  /* ENQUIRY FORM — posts to the Sy-nc website form link; enquiries land on Josh's board */
+  form.enquiry{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:0 auto;text-align:left}
+  form.enquiry .full{grid-column:1 / -1}
+  form.enquiry label{display:block;font-size:.85rem;font-weight:500;color:var(--navy);margin-bottom:6px}
+  form.enquiry input,form.enquiry select,form.enquiry textarea{width:100%;padding:13px 14px;border:1px solid rgba(107,102,96,.35);border-radius:var(--radius);font-family:inherit;font-size:1rem;background:#fff;color:var(--navy)}
+  form.enquiry textarea{min-height:110px;resize:vertical}
+  form.enquiry input:focus,form.enquiry select:focus,form.enquiry textarea:focus{outline:none;border-color:var(--teal)}
+  form.enquiry .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  form.enquiry button{width:100%;font-family:inherit;font-weight:600;font-size:1rem}
+  @media (max-width:640px){form.enquiry{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -273,7 +291,7 @@
     <div class="demo-frame">
       <div class="demo-placeholder">
         <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        <p>Demo video coming shortly. Want to see it live instead? Email <a href="mailto:hello@sy-nc.co.uk" style="color:var(--teal);font-weight:500">hello@sy-nc.co.uk</a> and I'll walk you through it in fifteen minutes.</p>
+        <p>Demo video coming shortly. Want to see it live instead? <a href="#contact" style="color:var(--teal);font-weight:500">Leave your number</a> and I'll walk you through it in fifteen minutes.</p>
       </div>
     </div>
   </div>
@@ -398,6 +416,38 @@
   </div>
 </section>
 
+<!-- RING-ME-BACK FORM — enquiries land on Josh's Sy-nc board -->
+<section id="contact">
+  <div class="wrap">
+    <div class="enq-box">
+      <h2>Rather I set it up with you?</h2>
+      <p>Leave your details and I'll ring you back, usually the same day. Fifteen minutes on the phone and your enquiries are landing in Sy-nc.</p>
+      <form class="enquiry" id="enq-form" onsubmit="return handleEnquiry(event)" novalidate>
+        <div><label for="enq-name">Your name</label><input id="enq-name" name="name" autocomplete="name" required></div>
+        <div><label for="enq-business">Business name</label><input id="enq-business" name="business_name" autocomplete="organization"></div>
+        <div><label for="enq-email">Email</label><input id="enq-email" name="email" type="email" autocomplete="email" placeholder="you@yourbusiness.co.uk"></div>
+        <div><label for="enq-phone">Phone</label><input id="enq-phone" name="phone" type="tel" autocomplete="tel" placeholder="07…"></div>
+        <div class="full"><label for="enq-type">What kind of business?</label>
+          <select id="enq-type" name="business_type">
+            <option value="">Choose one…</option>
+            <option>Plumbing &amp; heating</option><option>Electrical</option><option>Building &amp; renovation</option>
+            <option>Roofing</option><option>Joinery &amp; carpentry</option><option>Painting &amp; decorating</option>
+            <option>Landscaping &amp; gardening</option><option>Cleaning</option><option>Blinds, curtains &amp; interiors</option>
+            <option>Garage / motor</option><option>Hair &amp; beauty</option><option>Other</option>
+          </select></div>
+        <div class="full"><label for="enq-message">How can we help?</label><textarea id="enq-message" name="message" placeholder="Tell us a bit about how enquiries come in today, or ask anything."></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="enq-hp">Leave this empty</label><input id="enq-hp" name="_honey" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="found_us_via" value="sy-nc.co.uk/trades">
+        <div class="full"><button type="submit" class="btn btn-primary" id="enq-btn">Ring me back</button></div>
+      </form>
+      <p class="form-note" id="enq-hint" style="display:none;color:var(--coral)">Please add your name and an email or phone number so we can get back to you.</p>
+      <p class="form-success" id="enq-success">Thanks — that's with us. Josh will be in touch shortly, usually the same day. Everything, connected.</p>
+      <p class="form-note" id="enq-error" style="display:none;color:var(--coral)">Something went wrong sending that — please email <a href="mailto:hello@sy-nc.co.uk" style="color:var(--coral)">hello@sy-nc.co.uk</a> instead.</p>
+      <p class="form-note">Prefer to talk? Email <a href="mailto:hello@sy-nc.co.uk" style="color:var(--teal);font-weight:500">hello@sy-nc.co.uk</a></p>
+    </div>
+  </div>
+</section>
+
 <!-- FINAL CTA -->
 <section class="final">
   <div class="wrap">
@@ -419,5 +469,33 @@
   </div>
 </footer>
 
+<script>
+  /* ENQUIRY FORM — sends to the Sy-nc website form link (Settings → Connections in the app).
+     Each enquiry lands on Josh's Sy-nc board as a "Website form" lead. */
+  var SYNC_FORM_LINK = "https://sy-nc.app/api/v1/capture/DL9UUeGvXFnpNtPIq7n31l51O65_7gK-";
+  async function handleEnquiry(e){
+    e.preventDefault();
+    var f = document.getElementById('enq-form');
+    var name = f.elements['name'].value.trim(), email = f.elements['email'].value.trim(), phone = f.elements['phone'].value.trim();
+    var hint = document.getElementById('enq-hint');
+    if(!name || (!email && !phone)){ hint.style.display='block'; return false; }
+    hint.style.display='none';
+    var btn = document.getElementById('enq-btn'); var label = btn.textContent;
+    btn.disabled = true; btn.textContent = "Sending…";
+    var data = {}; new FormData(f).forEach(function(v,k){ if(v) data[k]=v; });
+    try{
+      var res = await fetch(SYNC_FORM_LINK, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(data)});
+      if(!res.ok) throw new Error("status " + res.status);
+      f.style.display='none';
+      document.getElementById('enq-error').style.display='none';
+      document.getElementById('enq-success').style.display='block';
+    }catch(err){
+      console.error(err);
+      document.getElementById('enq-error').style.display='block';
+      btn.disabled=false; btn.textContent=label;
+    }
+    return false;
+  }
+</script>
 </body>
 </html>
