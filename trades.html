@@ -483,14 +483,18 @@
     var btn = document.getElementById('enq-btn'); var label = btn.textContent;
     btn.disabled = true; btn.textContent = "Sending…";
     var data = {}; new FormData(f).forEach(function(v,k){ if(v) data[k]=v; });
+    // Show the thank-you straight away (the app's junk check takes a few seconds); keepalive lets the
+    // request finish even if they close the page. If it does fail, the form comes back with the error.
+    f.style.display='none';
+    document.getElementById('enq-error').style.display='none';
+    document.getElementById('enq-success').style.display='block';
     try{
-      var res = await fetch(SYNC_FORM_LINK, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(data)});
+      var res = await fetch(SYNC_FORM_LINK, {method:"POST", keepalive:true, headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(data)});
       if(!res.ok) throw new Error("status " + res.status);
-      f.style.display='none';
-      document.getElementById('enq-error').style.display='none';
-      document.getElementById('enq-success').style.display='block';
     }catch(err){
       console.error(err);
+      document.getElementById('enq-success').style.display='none';
+      f.style.display='';
       document.getElementById('enq-error').style.display='block';
       btn.disabled=false; btn.textContent=label;
     }
