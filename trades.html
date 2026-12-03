@@ -47,6 +47,8 @@
   .btn-primary{background:var(--teal);color:var(--navy)}
   .btn-primary:hover{background:#5e9d90;transform:translateY(-1px)}
   .btn-lg{font-size:1.08rem;padding:18px 40px}
+  .btn-ghost{background:transparent;color:var(--navy);border-color:var(--navy)}
+  .btn-ghost:hover{background:var(--navy);color:var(--sand)}
 
   /* NAV */
   header.nav{position:sticky;top:0;z-index:50;background:rgba(242,232,219,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(107,102,96,.18)}
@@ -116,6 +118,22 @@
   .price-big span{font-size:1.1rem;font-family:'Poppins',sans-serif;font-weight:400;color:var(--grey)}
   .price-box .trial{color:var(--grey);margin-bottom:26px;font-size:1.02rem}
   .price-notes{margin-top:24px;font-size:.9rem;color:var(--grey);line-height:1.7}
+  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1080px;margin:0 auto}
+  .plan{background:var(--white);border:1px solid rgba(107,102,96,.18);border-radius:16px;padding:28px 22px;display:flex;flex-direction:column;position:relative}
+  .plan.best{border:2px solid var(--navy);box-shadow:0 10px 30px rgba(26,46,60,.10)}
+  .plan .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--sand);font-size:.78rem;font-weight:600;padding:4px 12px;border-radius:999px;white-space:nowrap}
+  .plan h3{font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:600;margin-bottom:6px}
+  .plan .amt{font-family:'Lora',serif;font-size:2.3rem;font-weight:600;line-height:1.1}
+  .plan .amt span{font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:400;color:var(--grey)}
+  .plan .was{font-size:.88rem;color:var(--grey);text-decoration:line-through;margin-top:2px}
+  .plan .for{color:var(--grey);font-size:.92rem;margin:10px 0 14px;min-height:2.8em}
+  .plan ul{list-style:none;padding:0;margin:0 0 20px;flex:1}
+  .plan li{font-size:.92rem;padding:5px 0 5px 22px;position:relative;line-height:1.4}
+  .plan li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+  .plan .btn{width:100%;text-align:center;padding:14px 16px}
+  .plans-note{max-width:760px;margin:30px auto 0;text-align:center;color:var(--grey);font-size:.94rem;line-height:1.7}
+  @media(max-width:980px){.plans{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.plans{grid-template-columns:1fr}}
 
   /* FAQ */
   .faq{max-width:760px;margin:0 auto}
@@ -335,29 +353,77 @@
 
 <!-- PRICE -->
 <!-- ===================================================================
-     PRICE: £29/month, settled 21 Sep 2026.
-     This MATCHES Stripe live mode (Pro, price_1TxwAXQqunuVh6Jwp7UMr0N9),
-     so no Stripe change and no Vercel env change is needed. If the Stripe
-     price is ever moved, this figure has to move with it — the page and
-     the checkout must always agree.
-     Organisation is £69. The older brand line "Plans start at £19/month"
-     is no longer true and is not used here.
+     PRICES: commercial plan, 3 Dec 2026. These MUST match Stripe live mode
+     and the app (src/lib/phone/pricing.ts):
+       Base free · Pro £29 · Organisation £69 (Sy-nc Number included)
+       Complete £99 = Organisation + AI receptionist (£30 on Organisation)
+       Add-ons on Base/Pro: Sy-nc Number £29, AI receptionist £49
+       Pro + number + AI bought separately = £107 (shown crossed out)
+       Call bands on Organisation/Complete: Team +£80, Business +£180
+     If a Stripe price moves, these figures move with it.
      =================================================================== -->
-<section class="on-white">
+<section class="on-white" id="pricing">
   <div class="wrap">
     <div class="section-head">
-      <h2>One price. No surprises.</h2>
+      <h2>Simple monthly prices. No contract.</h2>
+      <p>Every plan starts with 21 days free on the top plan. No card up front.</p>
     </div>
-    <div class="price-box">
-      <div class="price-big">&pound;29<span> a month</span></div>
-      <p class="trial">Start on the top plan free for 21 days. No card up front.</p>
-      <a href="https://sy-nc.app/auth/signup?utm_source=trades&amp;utm_medium=landing" class="btn btn-primary btn-lg" style="width:100%">Start free &mdash; set up in 15 minutes</a>
-      <p class="price-notes">
-        Cancel any time &mdash; there's no contract and no notice period.<br>
-        Bigger outfit with a team and several inboxes? That's &pound;69 a month.<br>
-        Not ready to pay? Stay on the free plan and keep everything you've put in.
-      </p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Base</h3>
+        <div class="amt">Free</div>
+        <p class="for">A tidy place to keep your jobs.</p>
+        <ul>
+          <li>Your leads board</li>
+          <li>Add jobs by hand</li>
+          <li>Add a Sy-nc Number for &pound;29 a month</li>
+        </ul>
+        <a href="https://sy-nc.app/auth/signup?utm_source=trades&amp;utm_medium=landing" class="btn btn-ghost">Start free</a>
+      </div>
+      <div class="plan">
+        <h3>Pro</h3>
+        <div class="amt">&pound;29<span> a month</span></div>
+        <p class="for">Every email enquiry caught and chased.</p>
+        <ul>
+          <li>Inbox scanning and lead scoring</li>
+          <li>Drafted replies and automatic chasing</li>
+          <li>Quotes, invoices, calendar and reporting</li>
+          <li>Add a Sy-nc Number for &pound;29 a month</li>
+        </ul>
+        <a href="https://sy-nc.app/auth/signup?utm_source=trades&amp;utm_medium=landing" class="btn btn-ghost">Start free</a>
+      </div>
+      <div class="plan">
+        <h3>Organisation</h3>
+        <div class="amt">&pound;69<span> a month</span></div>
+        <p class="for">Your team, with a business phone number.</p>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>Sy-nc Number included: every call becomes a lead</li>
+          <li>A text back to anyone you miss</li>
+          <li>Unlimited team members</li>
+        </ul>
+        <a href="https://sy-nc.app/auth/signup?utm_source=trades&amp;utm_medium=landing" class="btn btn-ghost">Start free</a>
+      </div>
+      <div class="plan best">
+        <span class="tag">Best value</span>
+        <h3>Complete</h3>
+        <div class="amt">&pound;99<span> a month</span></div>
+        <div class="was">&pound;107 bought separately</div>
+        <p class="for">Never miss a job, even when you can't pick up.</p>
+        <ul>
+          <li>Everything in Organisation</li>
+          <li>An AI receptionist answers the calls you miss</li>
+          <li>The caller's details land on your board as a lead</li>
+          <li>Choose its voice, or use your own</li>
+        </ul>
+        <a href="https://sy-nc.app/auth/signup?utm_source=trades&amp;utm_medium=landing" class="btn btn-primary">Start free</a>
+      </div>
     </div>
+    <p class="plans-note">
+      Want to hear the receptionist first? Start your free trial and ring the demo line from your Phone page: it answers as a pretend business and puts you on your own board as a test lead.<br>
+      Bigger team taking lots of calls? Organisation and Complete grow with you: <strong>Team</strong> (3&ndash;5 people, 2 numbers) is &pound;80 a month more, <strong>Business</strong> (6&ndash;10 people, 3 numbers) &pound;180 more. You pay for calls, not people, and you never get a surprise bill.<br>
+      Cancel any time. Not ready to pay? Stay on the free plan and keep everything you've put in.
+    </p>
   </div>
 </section>
 
@@ -387,6 +453,14 @@
       <details>
         <summary>What if it turns out not to be for me?</summary>
         <p>Then you stop. There's no contract, no notice period and nothing to send back. Twenty-one days is enough to know either way.</p>
+      </details>
+      <details>
+        <summary>Do I have to change my phone number?</summary>
+        <p>No. Keep giving out your own number and your phone passes the calls you don't answer to Sy-nc. Or give out your Sy-nc Number and it rings your mobile first. Either way, a missed call becomes a lead, and the caller gets a text back. Set your working hours and it stays out of your evenings and weekends.</p>
+      </details>
+      <details>
+        <summary>Will the AI receptionist put callers off?</summary>
+        <p>It only answers when you can't. It says it's an automated assistant, it's friendly, it never quotes prices or books jobs, and it promises the caller you'll ring back. Callers who'd rather not talk to it are let go politely, and their number still lands on your board. You can switch it off at any time.</p>
       </details>
       <details>
         <summary>Does it work for my trade?</summary>
