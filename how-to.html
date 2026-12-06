@@ -153,6 +153,18 @@
     .site-nav .sn-toggle:checked + .sn-burger span:nth-child(2){opacity:0}
     .site-nav .sn-toggle:checked + .sn-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   }
+
+  /* ── SHARED FOOTER (same on every page) ── */
+  footer.sf{background:#1A2E3C;color:rgba(242,232,219,.7);padding:46px 0 34px;font-family:'Poppins',system-ui,sans-serif}
+  .sf-in{max-width:1140px;margin:0 auto;padding:0 24px}
+  .sf-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .sf-top img{height:42px;display:block}
+  .sf-tag{font-family:'Lora',Georgia,serif;font-style:italic;font-size:1rem}
+  .sf-links{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(242,232,219,.12)}
+  .sf-links a{color:rgba(242,232,219,.82);font-size:.92rem;text-decoration:none}
+  .sf-links a:hover{color:#6FAFA2}
+  .sf-legal{font-size:.84rem;color:rgba(242,232,219,.5);margin-top:18px}
+  .sf-legal a{color:rgba(242,232,219,.7);text-decoration:none}
 </style>
 </head>
 <body>
@@ -252,13 +264,23 @@
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <div class="foot-inner">
-      <img src="assets/sync-footer.png" alt="Sy-nc">
-      <span class="foot-tag">Everything, connected.</span>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-top">
+      <a href="/"><img src="assets/sync-footer.png" alt="Sy-nc home"></a>
+      <span class="sf-tag">Everything, connected.</span>
     </div>
-    <p class="foot-legal">&copy; 2026 Sy-nc. Smart software for small businesses. &middot; <a href="index.html">Home</a> &middot; <a href="trades.html">For trades</a> &middot; <a href="receptionist.html">AI receptionist</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a></p>
+    <nav class="sf-links" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/#apps">The app</a>
+      <a href="/receptionist">AI receptionist</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/trades">For trades</a>
+      <a href="/how-to">How it works</a>
+      <a href="https://sy-nc.app">Log in</a>
+      <a href="mailto:hello@sy-nc.co.uk">hello@sy-nc.co.uk</a>
+    </nav>
+    <p class="sf-legal">&copy; 2026 Sy-nc. Smart software for small businesses. &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a></p>
   </div>
 </footer>
 
