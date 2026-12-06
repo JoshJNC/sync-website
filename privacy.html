@@ -89,19 +89,49 @@
     .nav-links a:not(.btn){display:none}
     .nav-inner{height:76px}
   }
+  /* SITE NAV: shared across every page. Keep identical in index, receptionist, trades, privacy, terms. */
+  html{scroll-padding-top:96px}
+  .site-nav{position:sticky;top:0;z-index:60;background:rgba(242,232,219,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(107,102,96,.18);font-family:'Poppins',system-ui,sans-serif}
+  .site-nav .sn-inner{max-width:1140px;margin:0 auto;padding:0 24px;height:88px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .site-nav .sn-logo img{height:50px;width:auto;display:block}
+  .site-nav .sn-links{display:flex;align-items:center;gap:26px}
+  .site-nav .sn-links a{font-size:.95rem;font-weight:500;color:#6B6660;text-decoration:none;transition:color .15s}
+  .site-nav .sn-links a:hover,.site-nav .sn-links a.active{color:#1A2E3C}
+  .site-nav .sn-links a.active{box-shadow:inset 0 -2px 0 #6FAFA2}
+  .site-nav .sn-cta{display:inline-block;background:#6FAFA2;color:#1A2E3C !important;padding:11px 22px;border-radius:8px;font-size:.92rem;font-weight:500;text-decoration:none;box-shadow:none !important;transition:.18s ease}
+  .site-nav .sn-cta:hover{background:#5e9d90}
+  .site-nav .sn-toggle,.site-nav .sn-burger{display:none}
+  @media(max-width:960px){
+    .site-nav .sn-inner{height:72px}
+    .site-nav .sn-logo img{height:42px}
+    .site-nav .sn-burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;cursor:pointer;margin-left:auto}
+    .site-nav .sn-burger span{display:block;height:2px;width:24px;margin:0 auto;background:#1A2E3C;border-radius:2px;transition:.2s}
+    .site-nav .sn-links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#F2E8DB;border-bottom:1px solid rgba(107,102,96,.18);padding:8px 24px 20px;box-shadow:0 12px 24px rgba(26,46,60,.08)}
+    .site-nav .sn-links a{padding:13px 0;border-bottom:1px solid rgba(107,102,96,.12);font-size:1rem}
+    .site-nav .sn-links a.active{box-shadow:none}
+    .site-nav .sn-links a.sn-cta{margin-top:14px;text-align:center;border-bottom:0;padding:14px 22px}
+    .site-nav .sn-toggle:checked ~ .sn-links{display:flex}
+    .site-nav .sn-toggle:checked + .sn-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .site-nav .sn-toggle:checked + .sn-burger span:nth-child(2){opacity:0}
+    .site-nav .sn-toggle:checked + .sn-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  }
 </style>
 </head>
 <body>
 
 <!-- NAV -->
-<header class="nav">
-  <div class="nav-inner">
-    <a href="index.html"><img src="assets/sync-nav.png" alt="Sy-nc"></a>
-    <nav class="nav-links">
-      <a href="index.html#apps">The app</a>
-      <a href="index.html#how">How it works</a>
-      <a href="index.html#why">Why Sy-nc</a>
-      <a href="https://sy-nc.app" class="btn btn-primary">Get started</a>
+<header class="site-nav">
+  <div class="sn-inner">
+    <a class="sn-logo" href="/"><img src="assets/sync-nav.png" alt="Sy-nc home"></a>
+    <input type="checkbox" id="sn-toggle" class="sn-toggle" aria-hidden="true" tabindex="-1">
+    <label for="sn-toggle" class="sn-burger" aria-label="Open menu"><span></span><span></span><span></span></label>
+    <nav class="sn-links" aria-label="Main">
+      <a href="/#apps">The app</a>
+      <a href="/receptionist">AI receptionist</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#how">How it works</a>
+      <a href="/trades">For trades</a>
+      <a href="https://sy-nc.app/auth/signup?utm_source=privacy&amp;utm_medium=website" class="sn-cta">Start free</a>
     </nav>
   </div>
 </header>
@@ -241,5 +271,6 @@
   </div>
 </footer>
 
+<script>document.querySelectorAll(".sn-links a").forEach(function(a){a.addEventListener("click",function(){var t=document.getElementById("sn-toggle");if(t)t.checked=false;});});</script>
 </body>
 </html>
