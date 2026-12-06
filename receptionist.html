@@ -150,7 +150,7 @@
   .chip{background:var(--white);border:1px solid rgba(107,102,96,.2);border-radius:40px;padding:11px 24px;font-weight:500;font-size:.96rem;color:var(--navy)}
 
   /* PRICES */
-  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1000px;margin:0 auto;align-items:stretch}
+  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1080px;margin:0 auto;align-items:stretch}
   .plan{background:var(--white);border:1px solid rgba(107,102,96,.18);border-radius:16px;padding:30px 24px;display:flex;flex-direction:column;position:relative}
   .plan.best{border:2px solid var(--navy);box-shadow:0 10px 30px rgba(26,46,60,.10)}
   .plan .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--sand);font-size:.78rem;font-weight:600;padding:4px 12px;border-radius:999px;white-space:nowrap}
@@ -205,8 +205,9 @@
     .hero .wrap{grid-template-columns:1fr}
     .steps{grid-template-columns:repeat(2,1fr)}
     .fgrid{grid-template-columns:repeat(2,1fr)}
-    .plans{grid-template-columns:1fr;max-width:460px}
+    .plans{grid-template-columns:repeat(2,1fr);max-width:720px}
   }
+  @media(max-width:560px){.plans{grid-template-columns:1fr;max-width:460px}}
   @media(max-width:720px){
     section{padding:64px 0}
     .hero{padding:64px 0 76px}
@@ -231,6 +232,7 @@
     <nav class="nav-links">
       <a class="txt" href="#how">How it works</a>
       <a class="txt" href="#pricing">Prices</a>
+      <a class="txt" href="index.html">The app</a>
       <a href="https://sy-nc.app/auth/signup?utm_source=receptionist&amp;utm_medium=landing" class="btn btn-primary nav-cta">Start free</a>
     </nav>
   </div>
@@ -469,7 +471,7 @@
 <!-- ===================================================================
      PRICES must match trades.html, Stripe live mode and the app
      (src/lib/phone/pricing.ts) — commercial plan, 3 Dec 2026:
-       Organisation £69 (Sy-nc Number included) · Complete £99 (+ AI receptionist)
+       Base free · Pro £29 · Organisation £69 (Sy-nc Number included) · Complete £99 (+ AI receptionist)
        Add-ons on Base/Pro: Sy-nc Number £29, AI receptionist £49
      =================================================================== -->
 <section class="on-white" id="pricing">
@@ -479,6 +481,30 @@
       <p>Every plan starts with 21 days free on the top plan. No card up front, no contract.</p>
     </div>
     <div class="plans">
+      <div class="plan">
+        <h3>Base</h3>
+        <div class="amt">Free</div>
+        <p class="for">A tidy place to keep your jobs.</p>
+        <ul>
+          <li>Your leads board</li>
+          <li>Add jobs by hand</li>
+          <li>Add a Sy-nc Number for &pound;29 a month</li>
+          <li>Add the AI receptionist for &pound;49 a month</li>
+        </ul>
+        <a href="https://sy-nc.app/auth/signup?utm_source=receptionist&amp;utm_medium=landing" class="btn btn-ghost">Start free</a>
+      </div>
+      <div class="plan">
+        <h3>Pro</h3>
+        <div class="amt">&pound;29<span> a month</span></div>
+        <p class="for">Every email enquiry caught and chased.</p>
+        <ul>
+          <li>Inbox scanning and lead scoring</li>
+          <li>Drafted replies and automatic chasing</li>
+          <li>Add a Sy-nc Number for &pound;29 a month</li>
+          <li>Add the AI receptionist for &pound;49 a month</li>
+        </ul>
+        <a href="https://sy-nc.app/auth/signup?utm_source=receptionist&amp;utm_medium=landing" class="btn btn-ghost">Start free</a>
+      </div>
       <div class="plan">
         <h3>Organisation</h3>
         <div class="amt">&pound;69<span> a month</span></div>
@@ -506,17 +532,6 @@
           <li>Choose its voice, or use your own</li>
         </ul>
         <a href="https://sy-nc.app/auth/signup?utm_source=receptionist&amp;utm_medium=landing" class="btn btn-primary">Start free</a>
-      </div>
-      <div class="plan">
-        <h3>Already on Pro?</h3>
-        <div class="amt">+&pound;29<span> a month</span></div>
-        <p class="for">Add a Sy-nc Number to the plan you have.</p>
-        <ul>
-          <li>Sy-nc Number with text-back: &pound;29 a month</li>
-          <li>AI receptionist on top: &pound;49 a month</li>
-          <li>Switch either off whenever you like</li>
-        </ul>
-        <a href="trades.html#pricing" class="btn btn-ghost">See all plans</a>
       </div>
     </div>
     <p class="plans-note">

@@ -154,6 +154,47 @@
   @media (max-width:900px){.demo{grid-template-columns:1fr}.demo-info,.demo-form{padding:40px 26px}}
 
 
+  /* AI RECEPTIONIST BAND */
+  .recep{background:var(--navy);color:var(--sand)}
+  .recep-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+  .recep h2{font-size:clamp(1.9rem,3.6vw,2.6rem);margin-bottom:14px;color:var(--sand)}
+  .recep p.lead{color:rgba(242,232,219,.8);font-size:1.08rem;margin-bottom:26px}
+  .recep-list{list-style:none;padding:0;margin:0 0 30px}
+  .recep-list li{position:relative;padding-left:30px;margin-bottom:11px;color:rgba(242,232,219,.88)}
+  .recep-list li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A2E3C' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center/11px no-repeat}
+  .recep-card{background:rgba(242,232,219,.06);border:1px solid rgba(242,232,219,.16);border-radius:16px;padding:30px}
+  .recep-card .msg{background:var(--sand);color:var(--navy);border-radius:12px;padding:14px 16px;font-size:.95rem;margin-bottom:12px}
+  .recep-card .msg strong{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin-bottom:4px}
+  .recep-card .msg.lead-card{background:var(--white);border-left:4px solid var(--teal)}
+  @media(max-width:880px){.recep-inner{grid-template-columns:1fr}}
+
+  /* PRICING */
+  .pricing{background:var(--white)}
+  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1080px;margin:0 auto}
+  .plan{background:var(--sand);border:1px solid rgba(107,102,96,.18);border-radius:16px;padding:28px 22px;display:flex;flex-direction:column;position:relative}
+  .plan.best{background:var(--white);border:2px solid var(--navy);box-shadow:0 10px 30px rgba(26,46,60,.10)}
+  .plan .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--sand);font-size:.78rem;font-weight:600;padding:4px 12px;border-radius:999px;white-space:nowrap}
+  .plan h3{font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:600;margin-bottom:6px}
+  .plan .amt{font-family:'Lora',serif;font-size:2.3rem;font-weight:600;line-height:1.1}
+  .plan .amt span{font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:400;color:var(--grey)}
+  .plan .was{font-size:.88rem;color:var(--grey);text-decoration:line-through;margin-top:2px}
+  .plan .yearly{font-size:.85rem;color:#047857;font-weight:600;margin-top:4px}
+  .plan .for{color:var(--grey);font-size:.92rem;margin:10px 0 14px;min-height:2.8em}
+  .plan ul{list-style:none;padding:0;margin:0 0 20px;flex:1}
+  .plan li{font-size:.92rem;padding:5px 0 5px 22px;position:relative;line-height:1.4}
+  .plan li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+  .plan .btn{width:100%;text-align:center;padding:14px 16px}
+  .plan .btn-outline{background:transparent;color:var(--navy);border-color:rgba(26,46,60,.35)}
+  .plan .btn-outline:hover{border-color:var(--navy)}
+  .addons{max-width:1080px;margin:28px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .addon{border:1px dashed rgba(107,102,96,.4);border-radius:12px;padding:18px 20px;font-size:.93rem;color:var(--grey)}
+  .addon strong{display:block;color:var(--navy);font-size:1rem;margin-bottom:4px}
+  .addon a{color:var(--teal);font-weight:500}
+  .plans-note{max-width:760px;margin:28px auto 0;text-align:center;color:var(--grey);font-size:.94rem;line-height:1.7}
+  .plans-note a{color:var(--teal);font-weight:500}
+  @media(max-width:980px){.plans{grid-template-columns:repeat(2,1fr)}.addons{grid-template-columns:1fr}}
+  @media(max-width:560px){.plans{grid-template-columns:1fr}}
+
   /* FOOTER */
   footer{background:var(--navy);color:rgba(242,232,219,.7);padding:48px 0 36px}
   .foot-inner{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
@@ -161,6 +202,7 @@
   .foot-tag{font-family:'Lora',serif;font-style:italic;font-size:1rem}
   .foot-legal{font-size:.85rem;color:rgba(242,232,219,.5);margin-top:24px;text-align:center}
 
+  @media(max-width:1000px){.nav-links{gap:18px}.nav-links a{font-size:.88rem}}
   @media(max-width:880px){
     .grid-3,.apps-grid,.steps{grid-template-columns:1fr 1fr}
   }
@@ -180,8 +222,9 @@
     <a href="#top"><img src="assets/sync-nav.png" alt="Sy-nc"></a>
     <nav class="nav-links">
       <a href="#apps">The app</a>
+      <a href="receptionist.html">AI receptionist</a>
+      <a href="#pricing">Pricing</a>
       <a href="#how">How it works</a>
-      <a href="#why">Why Sy-nc</a>
       <a href="trades.html">For trades</a>
       <a href="https://sy-nc.app" class="btn btn-primary nav-cta">Get started</a>
     </nav>
@@ -264,6 +307,32 @@
   </div>
 </section>
 
+<!-- AI RECEPTIONIST -->
+<section class="recep" id="receptionist">
+  <div class="wrap recep-inner">
+    <div>
+      <span class="eyebrow">New &middot; AI receptionist</span>
+      <h2>Can't pick up? It answers for you.</h2>
+      <p class="lead">Up a ladder, driving, or with a customer? Sy-nc's AI receptionist answers the calls you miss, takes the caller's details and the job, and puts it straight on your board as a lead. You call back when you're ready.</p>
+      <ul class="recep-list">
+        <li>Your own Sy-nc business number, ringing your mobile first</li>
+        <li>Missed calls answered in a friendly, natural voice, or your own</li>
+        <li>A text back to anyone who hangs up</li>
+        <li>One monthly price, no per-minute bills</li>
+      </ul>
+      <div class="hero-actions">
+        <a href="receptionist.html" class="btn btn-primary">See how it works</a>
+        <a href="#pricing" class="btn btn-ghost">See prices</a>
+      </div>
+    </div>
+    <div class="recep-card" aria-hidden="true">
+      <div class="msg"><strong>Missed call &middot; 10:42</strong>07700 900 123 rang while you were on a job.</div>
+      <div class="msg"><strong>AI receptionist</strong>"Hi, you've reached the business. They're on a job right now, can I take a few details so they can call you back?"</div>
+      <div class="msg lead-card"><strong>New lead on your board</strong>Sarah, kitchen tap leaking, Maidstone. Wants a visit this week.</div>
+    </div>
+  </div>
+</section>
+
 <!-- HOW -->
 <section class="how" id="how">
   <div class="wrap">
@@ -286,6 +355,86 @@
         <p>Switch on more features whenever you're ready. Everything stays connected, so your business gets smarter over time.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<!-- ===================================================================
+     PRICES: commercial plan, 3 Dec 2026. Must match trades.html,
+     receptionist.html, Stripe live mode and the app (src/lib/phone/pricing.ts):
+       Base free · Pro £29 · Organisation £69 (Sy-nc Number included)
+       Complete £99 = Organisation + AI receptionist
+       Add-ons on Base/Pro: Sy-nc Number £29, AI receptionist £49
+       Call bands on Organisation/Complete: Team +£80, Business +£180
+     =================================================================== -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Simple monthly prices. No contract.</h2>
+      <p>Every plan starts with 21 days free on the top plan. No card up front, cancel any time.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Base</h3>
+        <div class="amt">Free</div>
+        <p class="for">A tidy place to keep your jobs.</p>
+        <ul>
+          <li>Your leads board</li>
+          <li>Add jobs by hand</li>
+          <li>Free for as long as you like</li>
+        </ul>
+        <a href="https://sy-nc.app/auth/signup?utm_source=home&amp;utm_medium=website" class="btn btn-outline">Start free</a>
+      </div>
+      <div class="plan">
+        <h3>Pro</h3>
+        <div class="amt">&pound;29<span> a month</span></div>
+        <p class="for">Every email enquiry caught and chased.</p>
+        <ul>
+          <li>Inbox scanning and lead scoring</li>
+          <li>Drafted replies and automatic chasing</li>
+          <li>Quotes, invoices, calendar and reporting</li>
+        </ul>
+        <a href="https://sy-nc.app/auth/signup?utm_source=home&amp;utm_medium=website" class="btn btn-outline">Start free</a>
+      </div>
+      <div class="plan">
+        <h3>Organisation</h3>
+        <div class="amt">&pound;69<span> a month</span></div>
+        <div class="yearly">or &pound;690 a year &ndash; 2 months free</div>
+        <p class="for">Your team, with a business phone number.</p>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>Sy-nc Number included: every call becomes a lead</li>
+          <li>A text back to anyone you miss</li>
+          <li>Unlimited team members</li>
+        </ul>
+        <a href="https://sy-nc.app/auth/signup?utm_source=home&amp;utm_medium=website" class="btn btn-outline">Start free</a>
+      </div>
+      <div class="plan best">
+        <span class="tag">Best value</span>
+        <h3>Complete</h3>
+        <div class="amt">&pound;99<span> a month</span></div>
+        <div class="was">&pound;107 bought separately</div>
+        <div class="yearly">or &pound;990 a year &ndash; 2 months free</div>
+        <p class="for">Never miss a job, even when you can't pick up.</p>
+        <ul>
+          <li>Everything in Organisation</li>
+          <li>An AI receptionist answers the calls you miss</li>
+          <li>The caller's details land on your board as a lead</li>
+          <li>Choose its voice, or use your own</li>
+        </ul>
+        <a href="https://sy-nc.app/auth/signup?utm_source=home&amp;utm_medium=website" class="btn btn-primary">Start free</a>
+      </div>
+    </div>
+    <div class="addons">
+      <div class="addon"><strong>Sy-nc Number &middot; &pound;29 a month</strong>Add a business number with missed-call text-back to Base or Pro. Included in Organisation and Complete.</div>
+      <div class="addon"><strong>AI receptionist &middot; &pound;49 a month</strong>Add it on top of a Sy-nc Number on Base or Pro, or on Organisation. Included in Complete. <a href="receptionist.html">How it works</a></div>
+      <div class="addon"><strong>Busy teams &middot; from +&pound;80 a month</strong>On Organisation and Complete: <strong style="display:inline;font-size:inherit">Team</strong> (3&ndash;5 people, 2 numbers) +&pound;80, <strong style="display:inline;font-size:inherit">Business</strong> (6&ndash;10 people, 3 numbers) +&pound;180.</div>
+    </div>
+    <p class="plans-note">
+      Calls are unlimited for normal use. If a busy month goes well beyond it, we'll have a chat, not send a surprise bill.<br>
+      Not ready to pay? Stay on the free plan and keep everything you've put in.
+    </p>
   </div>
 </section>
 
@@ -358,7 +507,7 @@
       <img src="assets/sync-footer.png" alt="Sy-nc">
       <span class="foot-tag">Everything, connected.</span>
     </div>
-    <p class="foot-legal">&copy; 2026 Sy-nc. Smart software for small businesses. &middot; <a href="privacy.html" style="color:rgba(242,232,219,.7)">Privacy Policy</a> &middot; <a href="terms.html" style="color:rgba(242,232,219,.7)">Terms of Service</a></p>
+    <p class="foot-legal">&copy; 2026 Sy-nc. Smart software for small businesses. &middot; <a href="receptionist.html" style="color:rgba(242,232,219,.7)">AI receptionist</a> &middot; <a href="#pricing" style="color:rgba(242,232,219,.7)">Pricing</a> &middot; <a href="trades.html" style="color:rgba(242,232,219,.7)">For trades</a> &middot; <a href="privacy.html" style="color:rgba(242,232,219,.7)">Privacy Policy</a> &middot; <a href="terms.html" style="color:rgba(242,232,219,.7)">Terms of Service</a></p>
   </div>
 </footer>
 
