@@ -134,6 +134,25 @@
   form.enquiry .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   form.enquiry button{width:100%;font-family:inherit;font-weight:600;font-size:1rem}
   @media (max-width:640px){form.enquiry{grid-template-columns:1fr}}
+  /* BOOK A DEMO */
+  .demo{display:grid;grid-template-columns:1fr 1.1fr;background:var(--white);border:1px solid rgba(107,102,96,.16);border-radius:16px;overflow:hidden;text-align:left;max-width:1080px;margin:0 auto}
+  .demo-info{background:var(--navy);color:var(--cream,#F2E8DB);padding:54px 46px}
+  .demo-info .eyebrow{color:var(--teal)}
+  .demo-info h2{color:#F2E8DB;font-size:clamp(2.1rem,4vw,3rem);margin:8px 0 16px}
+  .demo-info p{color:rgba(242,232,219,.8)}
+  .demo-info h3{font-family:'Poppins',sans-serif;font-size:1rem;font-weight:600;color:#F2E8DB;margin:30px 0 14px}
+  .demo-list{list-style:none;padding:0;margin:0}
+  .demo-list li{position:relative;padding-left:30px;margin-bottom:11px;color:rgba(242,232,219,.88)}
+  .demo-list li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A2E3C' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center/11px no-repeat}
+  .demo-alt{margin-top:30px;padding-top:24px;border-top:1px solid rgba(242,232,219,.18)}
+  .demo-alt h3{margin-top:0}
+  .demo-alt a{color:var(--teal);font-weight:500}
+  .demo-form{padding:54px 46px}
+  .demo-form h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:6px}
+  .demo-form > p{color:var(--grey);margin-bottom:26px}
+  .demo-form form.enquiry{max-width:none;margin:0}
+  @media (max-width:900px){.demo{grid-template-columns:1fr}.demo-info,.demo-form{padding:40px 26px}}
+
 
   /* FOOTER */
   footer{background:var(--navy);color:rgba(242,232,219,.7);padding:48px 0 36px}
@@ -270,34 +289,64 @@
   </div>
 </section>
 
-<!-- CTA / ENQUIRY FORM -->
+<!-- BOOK A DEMO -->
 <section class="cta" id="contact">
   <div class="wrap">
-    <div class="cta-box">
-      <h2>Talk to us about your business</h2>
-      <p>Tell us a little about your business and how enquiries reach you. Josh will get back to you, usually the same day, and can set Sy-nc up with you in fifteen minutes.</p>
-      <form class="enquiry" id="enq-form" onsubmit="return handleEnquiry(event)" novalidate>
-        <div><label for="enq-name">Your name</label><input id="enq-name" name="name" autocomplete="name" required></div>
-        <div><label for="enq-business">Business name</label><input id="enq-business" name="business_name" autocomplete="organization"></div>
-        <div><label for="enq-email">Email</label><input id="enq-email" name="email" type="email" autocomplete="email" placeholder="you@yourbusiness.co.uk"></div>
-        <div><label for="enq-phone">Phone</label><input id="enq-phone" name="phone" type="tel" autocomplete="tel" placeholder="07…"></div>
-        <div class="full"><label for="enq-type">What kind of business?</label>
-          <select id="enq-type" name="business_type">
-            <option value="">Choose one…</option>
-            <option>Plumbing &amp; heating</option><option>Electrical</option><option>Building &amp; renovation</option>
-            <option>Roofing</option><option>Joinery &amp; carpentry</option><option>Painting &amp; decorating</option>
-            <option>Landscaping &amp; gardening</option><option>Cleaning</option><option>Blinds, curtains &amp; interiors</option>
-            <option>Garage / motor</option><option>Hair &amp; beauty</option><option>Other</option>
-          </select></div>
-        <div class="full"><label for="enq-message">How can we help?</label><textarea id="enq-message" name="message" placeholder="Tell us a bit about how enquiries come in today, or ask anything."></textarea></div>
-        <div class="hp" aria-hidden="true"><label for="enq-hp">Leave this empty</label><input id="enq-hp" name="_honey" tabindex="-1" autocomplete="off"></div>
-        <input type="hidden" name="found_us_via" value="sy-nc.co.uk homepage">
-        <div class="full"><button type="submit" class="btn btn-primary" id="enq-btn">Send</button></div>
-      </form>
-      <p class="form-note" id="enq-hint" style="display:none;color:var(--coral)">Please add your name and an email or phone number so we can get back to you.</p>
-      <p class="form-success" id="enq-success">Thanks — that's with us. Josh will be in touch shortly, usually the same day. Everything, connected.</p>
-      <p class="form-note" id="enq-error" style="display:none;color:var(--coral)">Something went wrong sending that — please email <a href="mailto:hello@sy-nc.co.uk" style="color:var(--coral)">hello@sy-nc.co.uk</a> instead.</p>
-      <p class="form-note">Prefer to talk? Email <a href="mailto:hello@sy-nc.co.uk" style="color:var(--teal);font-weight:500">hello@sy-nc.co.uk</a></p>
+    <div class="demo">
+
+      <div class="demo-info">
+        <span class="eyebrow">Book a demo</span>
+        <h2>See Sy-nc on your business</h2>
+        <p>Book a free 15-minute walkthrough with Josh. We'll show you Sy-nc working with the way your enquiries actually come in, and can set you up there and then if you like what you see.</p>
+        <h3>In the demo you'll see how to:</h3>
+        <ul class="demo-list">
+          <li>Pull every enquiry from email, Checkatrade and your phone into one board</li>
+          <li>Send a professional quote in a couple of minutes</li>
+          <li>Let follow-ups chase customers for you, so no lead goes cold</li>
+          <li>Book site visits straight into your calendar</li>
+          <li>Turn an accepted quote into an invoice that reminds itself</li>
+          <li>See at a glance what's won, what's waiting and what needs you</li>
+        </ul>
+        <div class="demo-alt">
+          <h3>None of the times work?</h3>
+          <p>Email <a href="mailto:hello@sy-nc.co.uk">hello@sy-nc.co.uk</a> and we'll arrange a one-to-one at a time that suits you, evenings and weekends included.</p>
+        </div>
+      </div>
+
+      <div class="demo-form">
+        <h2>Book your demo</h2>
+        <p>Pop your details in and Josh will confirm a time, usually the same day.</p>
+        <form class="enquiry" id="enq-form" onsubmit="return handleEnquiry(event)" novalidate>
+          <div><label for="enq-first">First name*</label><input id="enq-first" name="first_name" autocomplete="given-name" required></div>
+          <div><label for="enq-last">Last name*</label><input id="enq-last" name="last_name" autocomplete="family-name" required></div>
+          <div><label for="enq-email">Email*</label><input id="enq-email" name="email" type="email" autocomplete="email" placeholder="you@yourbusiness.co.uk" required></div>
+          <div><label for="enq-phone">Phone (optional)</label><input id="enq-phone" name="phone" type="tel" autocomplete="tel" placeholder="07…"></div>
+          <div class="full"><label for="enq-business">Business name</label><input id="enq-business" name="business_name" autocomplete="organization"></div>
+          <div class="full"><label for="enq-type">What kind of business?</label>
+            <select id="enq-type" name="business_type">
+              <option value="">Choose one…</option>
+              <option>Plumbing &amp; heating</option><option>Electrical</option><option>Building &amp; renovation</option>
+              <option>Roofing</option><option>Joinery &amp; carpentry</option><option>Painting &amp; decorating</option>
+              <option>Landscaping &amp; gardening</option><option>Cleaning</option><option>Blinds, curtains &amp; interiors</option>
+              <option>Garage / motor</option><option>Hair &amp; beauty</option><option>Other</option>
+            </select></div>
+          <div><label for="enq-day">Preferred day</label><input id="enq-day" name="preferred_day" type="date"></div>
+          <div><label for="enq-time">Preferred time</label>
+            <select id="enq-time" name="preferred_time">
+              <option value="">Select a time…</option>
+              <option>Morning (8am–12pm)</option><option>Lunchtime (12pm–2pm)</option>
+              <option>Afternoon (2pm–5pm)</option><option>Evening (5pm–8pm)</option>
+            </select></div>
+          <div class="full"><label for="enq-message">Anything we should know? (optional)</label><textarea id="enq-message" name="message" placeholder="How do enquiries reach you today? Anything you'd like to see?" style="min-height:90px"></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="enq-hp">Leave this empty</label><input id="enq-hp" name="_honey" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="found_us_via" value="sy-nc.co.uk homepage (demo booking)">
+          <div class="full"><button type="submit" class="btn btn-primary" id="enq-btn">Book my demo</button></div>
+        </form>
+        <p class="form-note" id="enq-hint" style="display:none;color:var(--coral)">Please add your first name, last name and email so we can confirm your demo.</p>
+        <p class="form-success" id="enq-success">Thanks, that's booked in with us. Josh will email you to confirm a time, usually the same day. Everything, connected.</p>
+        <p class="form-note" id="enq-error" style="display:none;color:var(--coral)">Something went wrong sending that. Please email <a href="mailto:hello@sy-nc.co.uk" style="color:var(--coral)">hello@sy-nc.co.uk</a> instead.</p>
+      </div>
+
     </div>
   </div>
 </section>
@@ -373,16 +422,22 @@
   /* ENQUIRY FORM — sends to the Sy-nc website form link (Settings → Connections in the app).
      Each enquiry lands on Josh's Sy-nc board as a "Website form" lead. */
   var SYNC_FORM_LINK = "https://sy-nc.app/api/v1/capture/DL9UUeGvXFnpNtPIq7n31l51O65_7gK-";
+  (function(){ var d=document.getElementById('enq-day'); if(d){ var t=new Date(); t.setDate(t.getDate()+1); d.min=t.toISOString().slice(0,10); } })();
   async function handleEnquiry(e){
     e.preventDefault();
     var f = document.getElementById('enq-form');
-    var name = f.elements['name'].value.trim(), email = f.elements['email'].value.trim(), phone = f.elements['phone'].value.trim();
+    var first = f.elements['first_name'].value.trim(), last = f.elements['last_name'].value.trim();
+    var email = f.elements['email'].value.trim();
     var hint = document.getElementById('enq-hint');
-    if(!name || (!email && !phone)){ hint.style.display='block'; return false; }
+    if(!first || !last || !email){ hint.style.display='block'; return false; }
     hint.style.display='none';
     var btn = document.getElementById('enq-btn'); var label = btn.textContent;
     btn.disabled = true; btn.textContent = "Sending…";
     var data = {}; new FormData(f).forEach(function(v,k){ if(v) data[k]=v; });
+    // The board expects a single name and message, so fold the demo details into those.
+    data.name = first + ' ' + last; delete data.first_name; delete data.last_name;
+    var when = [data.preferred_day ? new Date(data.preferred_day).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}) : '', data.preferred_time || ''].filter(Boolean).join(', ');
+    data.message = 'DEMO REQUEST' + (when ? ' (preferred: ' + when + ')' : '') + (data.message ? '\n\n' + data.message : '');
     // Show the thank-you straight away (the app's junk check takes a few seconds); keepalive lets the
     // request finish even if they close the page. If it does fail, the form comes back with the error.
     f.style.display='none';
