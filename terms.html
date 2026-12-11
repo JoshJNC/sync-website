@@ -1,158 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms of Service — Sy-nc</title>
 <meta name="description" content="The terms that govern your use of Sy-nc — plans, free trial, acceptable use, data ownership, and liability.">
-<link rel="icon" href="assets/favicon.ico">
+<link rel="canonical" href="https://sy-nc.co.uk/terms">
+<meta property="og:title" content="Terms of Service — Sy-nc">
+<meta property="og:description" content="The terms that govern your use of Sy-nc.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sy-nc.co.uk/terms">
+<meta property="og:image" content="https://sy-nc.co.uk/assets/sync-logo-master.png">
+<link rel="icon" href="/assets/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=Unbounded:wght@700;800;900&amp;display=swap">
 <style>
-  :root{
-    --navy:#1A2E3C;
-    --sand:#F2E8DB;
-    --teal:#6FAFA2;
-    --coral:#E3977C;
-    --grey:#6B6660;
-    --white:#FFFFFF;
-    --radius:8px;
-    --maxw:820px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'Poppins',system-ui,sans-serif;
-    color:var(--navy);
-    background:var(--sand);
-    line-height:1.7;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{font-family:'Lora',Georgia,serif;line-height:1.2;font-weight:600}
-  a{color:var(--teal);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-
-  /* NAV */
-  header.nav{position:sticky;top:0;z-index:50;background:rgba(242,232,219,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(107,102,96,.18)}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:96px;max-width:1140px;margin:0 auto;padding:0 24px}
-  .nav img{height:54px;width:auto;display:block}
-  .nav-links{display:flex;gap:28px;align-items:center}
-  .nav-links a{font-size:.95rem;color:var(--grey);font-weight:500}
-  .nav-links a:hover{color:var(--navy);text-decoration:none}
-  .btn{display:inline-block;font-weight:500;font-size:1rem;padding:10px 20px;border-radius:var(--radius);cursor:pointer;border:2px solid transparent;transition:.18s ease}
-  .btn-primary{background:var(--teal);color:var(--navy)}
-  .btn-primary:hover{background:#5e9d90;transform:translateY(-1px);text-decoration:none}
-
-  /* DOC */
-  .doc-hero{background:var(--navy);color:var(--sand);padding:64px 0 56px}
-  .doc-hero .eyebrow{display:inline-block;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:16px}
-  .doc-hero h1{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:10px}
-  .doc-hero p{color:rgba(242,232,219,.78);font-weight:300}
-
-  article{padding:56px 0 84px}
-  article h2{font-size:1.5rem;margin:40px 0 14px;padding-top:8px}
-  article h2:first-of-type{margin-top:0}
-  article h3{font-size:1.12rem;margin:22px 0 8px}
-  article p{margin-bottom:16px;color:#2c3e4a}
-  article ul{margin:0 0 16px 22px}
-  article li{margin-bottom:8px;color:#2c3e4a}
-  article strong{font-weight:600;color:var(--navy)}
-  .lede{font-size:1.05rem;color:var(--grey)}
-  .meta{background:var(--white);border:1px solid rgba(107,102,96,.18);border-radius:var(--radius);padding:18px 22px;margin:24px 0 8px;font-size:.95rem}
-  .meta div{margin-bottom:4px}
-  hr{border:none;border-top:1px solid rgba(107,102,96,.2);margin:36px 0}
-
-  /* FOOTER */
-  footer{background:var(--navy);color:rgba(242,232,219,.7);padding:48px 0 36px}
-  .foot-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
-  footer img{height:42px}
-  .foot-tag{font-family:'Lora',serif;font-style:italic;color:rgba(242,232,219,.7)}
-  .foot-legal{margin-top:20px;font-size:.85rem;color:rgba(242,232,219,.5)}
-  .foot-legal a{color:rgba(242,232,219,.7)}
-
-  @media(max-width:640px){
-    .nav-links a:not(.btn){display:none}
-    .nav-inner{height:76px}
-  }
-  /* SITE NAV: shared across every page. Keep identical in index, receptionist, trades, privacy, terms. */
-  html{scroll-padding-top:96px}
-  .site-nav{position:sticky;top:0;z-index:60;background:rgba(242,232,219,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(107,102,96,.18);font-family:'Poppins',system-ui,sans-serif}
-  .site-nav .sn-inner{max-width:1140px;margin:0 auto;padding:0 24px;height:88px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-  .site-nav .sn-logo img{height:50px;width:auto;display:block}
-  .site-nav .sn-links{display:flex;align-items:center;gap:26px}
-  .site-nav .sn-links a{font-size:.95rem;font-weight:500;color:#6B6660;text-decoration:none;transition:color .15s;white-space:nowrap}
-  .site-nav .sn-links a:hover,.site-nav .sn-links a.active{color:#1A2E3C}
-  .site-nav .sn-links a.active{box-shadow:inset 0 -2px 0 #6FAFA2}
-  .site-nav .sn-cta{display:inline-block;background:#6FAFA2;color:#1A2E3C !important;padding:11px 22px;border-radius:8px;font-size:.92rem;font-weight:500;text-decoration:none;box-shadow:none !important;transition:.18s ease}
-  .site-nav .sn-cta:hover{background:#5e9d90}
-  .site-nav .sn-toggle,.site-nav .sn-burger{display:none}
-  @media(max-width:1180px){.site-nav .sn-links{gap:20px}}
-  @media(max-width:1060px){
-    .site-nav .sn-inner{height:72px}
-    .site-nav .sn-logo img{height:42px}
-    .site-nav .sn-burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;cursor:pointer;margin-left:auto}
-    .site-nav .sn-burger span{display:block;height:2px;width:24px;margin:0 auto;background:#1A2E3C;border-radius:2px;transition:.2s}
-    .site-nav .sn-links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#F2E8DB;border-bottom:1px solid rgba(107,102,96,.18);padding:8px 24px 20px;box-shadow:0 12px 24px rgba(26,46,60,.08)}
-    .site-nav .sn-links a{padding:13px 0;border-bottom:1px solid rgba(107,102,96,.12);font-size:1rem}
-    .site-nav .sn-links a.active{box-shadow:none}
-    .site-nav .sn-links a.sn-cta{margin-top:14px;text-align:center;border-bottom:0;padding:14px 22px}
-    .site-nav .sn-toggle:checked ~ .sn-links{display:flex}
-    .site-nav .sn-toggle:checked + .sn-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-    .site-nav .sn-toggle:checked + .sn-burger span:nth-child(2){opacity:0}
-    .site-nav .sn-toggle:checked + .sn-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  }
-
-  /* ── SHARED FOOTER (same on every page) ── */
-  footer.sf{background:#1A2E3C;color:rgba(242,232,219,.7);padding:46px 0 34px;font-family:'Poppins',system-ui,sans-serif}
-  .sf-in{max-width:1140px;margin:0 auto;padding:0 24px}
-  .sf-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-  .sf-top img{height:42px;display:block}
-  .sf-tag{font-family:'Lora',Georgia,serif;font-style:italic;font-size:1rem}
-  .sf-links{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(242,232,219,.12)}
-  .sf-links a{color:rgba(242,232,219,.82);font-size:.92rem;text-decoration:none}
-  .sf-links a:hover{color:#6FAFA2}
-  .sf-legal{font-size:.84rem;color:rgba(242,232,219,.5);margin-top:18px}
-  .sf-legal a{color:rgba(242,232,219,.7);text-decoration:none}
+body{margin:0;background:var(--bg,#000)}
+a{color:var(--fg,#fff);text-decoration:none}a:hover{opacity:.78}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+input::placeholder,textarea::placeholder{color:#8A8A8A}
+@media(max-width:820px){.hero-tile{display:none}}
+.inf{position:absolute;left:50%;top:46%;width:min(80%,920px);aspect-ratio:1059/469;margin:calc(min(80%,920px) * -0.2214) 0 0 calc(min(80%,920px) * -0.5);-webkit-mask:url(/assets/sync-icon-mark.png) center/contain no-repeat;mask:url(/assets/sync-icon-mark.png) center/contain no-repeat;animation:inf-zoom 18s linear infinite;will-change:transform,opacity}
+@keyframes inf-zoom{0%{transform:scale(.16);opacity:0}8%{opacity:1}25%{transform:scale(.36)}50%{transform:scale(.8)}75%{transform:scale(1.8)}88%{opacity:1}100%{transform:scale(4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.inf{animation:none}}
+[data-root]{position:relative;z-index:0}
+.bgmark{position:absolute;aspect-ratio:1059/469;-webkit-mask:url(/assets/sync-icon-mark.png) center/contain no-repeat;mask:url(/assets/sync-icon-mark.png) center/contain no-repeat;background:var(--bgmark,#131F28)}
+main section[style*="background:var(--bg"]{background:transparent!important}
+body,[data-root]{transition:background-color .6s,color .6s}
+a[style*="999px"]:hover,button[style*="999px"]:hover,header nav a:hover,footer a:hover{opacity:1}
+header nav a{position:relative}
+header nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;border-radius:2px;background:var(--accent-text,#6FAFA2);scale:0 1;transform-origin:left center}
+header nav a:hover::after{scale:1 1}
+footer a:hover{color:var(--fg,#fff)!important}
+summary:hover{color:var(--accent-text,#6FAFA2)}
+details[open] summary span{rotate:45deg}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-text,#6FAFA2);outline-offset:1px}
+a[style*="999px"]:hover,button[style*="999px"]:hover{box-shadow:0 10px 28px -10px var(--accent-text,#6FAFA2)}
+a[style*="999px"]:active,button[style*="999px"]:active{box-shadow:none;filter:brightness(.88)}
+span[style*="min-height:44px"]:hover{border-color:var(--accent-text,#6FAFA2)!important}
+[style*="border-radius:20px"]:not(form):not(nav):hover,[style*="border-radius: 20px"]:not(form):not(nav):hover{border-color:var(--accent-text,#6FAFA2)!important;box-shadow:0 18px 40px -24px var(--accent-text,#6FAFA2)}
+.hero-tile:hover{box-shadow:0 16px 40px -12px rgba(0,0,0,.55);z-index:3}
+@media(prefers-reduced-motion:no-preference){
+a[style*="999px"],button[style*="999px"],span[style*="min-height:44px"]{transition:translate .2s,scale .15s,box-shadow .25s,border-color .2s,filter .15s}
+a[style*="999px"]:hover,button[style*="999px"]:hover,span[style*="min-height:44px"]:hover{translate:0 -2px}
+a[style*="999px"]:active,button[style*="999px"]:active{translate:0 0;scale:.95}
+[style*="border-radius:20px"]:not(form):not(nav),[style*="border-radius: 20px"]:not(form):not(nav){transition:translate .25s,scale .15s,box-shadow .3s,border-color .25s}
+[style*="border-radius:20px"]:not(form):not(nav):hover,[style*="border-radius: 20px"]:not(form):not(nav):hover{translate:0 -4px}
+[style*="border-radius:20px"]:not(form):not(nav):not(details):active{scale:.985}
+.hero-tile{transition:scale .25s,box-shadow .25s}.hero-tile:hover{scale:1.06}
+header nav a::after{transition:scale .25s}
+footer a{transition:translate .2s,color .2s}footer a:hover{translate:4px 0}
+[style*="border-radius:28px"] img{transition:scale .6s}[style*="border-radius:28px"]:hover img{scale:1.03}
+p[style*="skewX(-10deg)"]{transition:scale .3s,rotate .3s}p[style*="skewX(-10deg)"]:hover{scale:1.06;rotate:2deg}
+a[aria-label="Sy-nc home"] img{transition:scale .3s}a[aria-label="Sy-nc home"]:hover img{scale:1.05}a[aria-label="Sy-nc home"]:active img{scale:.96}
+a span[aria-hidden="true"][style*="56px"]{transition:scale .25s}a:hover span[aria-hidden="true"][style*="56px"]{scale:1.14}
+details summary span{transition:rotate .25s}details[open] p{animation:faq-in .3s ease}
+@keyframes faq-in{from{opacity:0;translate:0 -6px}}
+}
+[data-theme="light"]{--bg:#F2E8DB;--fg:#1A2E3C;--card:#FBF7F0;--card2:#E9DECD;--panel:#FFFFFF;--line:#D9CCB9;--line2:#B9AC98;--muted:#5C5750;--soft:#2F4250;--btn-bg:#1A2E3C;--btn-fg:#F2E8DB;--btn2-bg:rgba(255,255,255,.65);--coral:#B4583A;--sandnum:#1A2E3C;--scrim:rgba(242,232,219,.94);--scrim0:rgba(242,232,219,0);--logo-dark:none;--logo-light:block;--bgmark:#E8DBC7}
+.legal{font-size:16.5px;line-height:1.7;color:var(--soft,#D6D6D6);overflow-wrap:anywhere}
+.legal h2{font-family:'Unbounded',sans-serif;font-weight:700;font-size:22px;line-height:1.25;color:var(--fg,#fff);margin:32px 0 0;padding:32px 0 14px;border-top:1px solid var(--line,#262626);scroll-margin-top:16px}
+.legal p{margin:0 0 14px}.legal ul{margin:0 0 14px;padding-left:22px}.legal li{margin-bottom:8px}
+.legal a{color:var(--fg,#fff);text-decoration:underline}.legal strong{color:var(--fg,#fff);font-weight:600}
+.legal code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--card2,#1A1A1A);padding:2px 6px;border-radius:6px}
+.legal .lede{font-size:18px;color:var(--fg,#fff)}
+.legal .meta{background:var(--card,#0D0D0D);border:1px solid var(--line,#262626);border-radius:16px;padding:20px 24px;margin:0 0 8px;display:flex;flex-direction:column;gap:8px;font-size:15.5px}
+.legal hr{border:0;border-top:1px solid var(--line,#262626);margin:32px 0}
 </style>
+<script>(function(){var m=null;try{m=localStorage.getItem('sync-theme')}catch(e){}if(m!=='light'&&m!=='dark'){var h=new Date().getHours();m=h>=7&&h<19?'light':'dark'}var d=document.documentElement;d.setAttribute('data-theme',m);d.style.setProperty('--accent-text',m==='light'?'#385851':'#6FAFA2')})()</script>
 </head>
 <body>
-
-<!-- NAV -->
-<header class="site-nav">
-  <div class="sn-inner">
-    <a class="sn-logo" href="/"><img src="assets/sync-nav.png" alt="Sy-nc home"></a>
-    <input type="checkbox" id="sn-toggle" class="sn-toggle" aria-hidden="true" tabindex="-1">
-    <label for="sn-toggle" class="sn-burger" aria-label="Open menu"><span></span><span></span><span></span></label>
-    <nav class="sn-links" aria-label="Main">
-      <a href="/#apps">The app</a>
-      <a href="/receptionist">AI receptionist</a>
-      <a href="/#pricing">Pricing</a>
-      <a href="/how-to">How it works</a>
-      <a href="/trades">For trades</a>
-      <a href="https://sy-nc.app/auth/signup?utm_source=terms&amp;utm_medium=website" class="sn-cta">Start free</a>
-    </nav>
-  </div>
-</header>
-
-<!-- HERO -->
-<section class="doc-hero">
-  <div class="wrap">
-    <span class="eyebrow">Legal</span>
-    <h1>Terms of Service</h1>
-    <p>Last updated: 6 December 2026</p>
-  </div>
-</section>
-
-<!-- BODY -->
-<article>
-  <div class="wrap">
-
-    <p class="lede">These Terms of Service (&ldquo;Terms&rdquo;) govern your use of Sy-nc, the software provided at sy-nc.app and sy-nc.co.uk (together, the &ldquo;Service&rdquo;). Sy-nc helps tradespeople and small businesses capture, organise, and respond to customer enquiries (&ldquo;leads&rdquo;). By creating an account or using the Service, you agree to these Terms.</p>
+<div data-root style="font-family:'Poppins',sans-serif;color:var(--fg,#fff);background:var(--bg,#000);overflow-x:clip">
+<div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1"><div class="bgmark" style="width:1300px;right:-480px;top:18%;transform:rotate(-18deg)"></div><div class="bgmark" style="width:1100px;left:-420px;top:58%;transform:rotate(24deg)"></div></div>
+<header style="font-family:'Poppins',sans-serif;background:var(--bg,#000);color:var(--fg,#fff);padding:14px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;box-sizing:border-box;min-height:84px"><a href="/" aria-label="Sy-nc home" style="display:inline-flex;align-items:center;min-height:44px"><img src="/assets/sync-lockup-reverse.png" alt="Sy-nc" style="height:38px;width:auto;display:var(--logo-dark,block)"><img src="/assets/sync-lockup-navy.png" alt="Sy-nc" style="height:38px;width:auto;display:var(--logo-light,none)"></a><nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:4px 28px"><a href="/#apps" style="color:var(--fg,#fff);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center">The app</a><a href="/receptionist" style="color:var(--fg,#fff);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center">AI receptionist</a><a href="/pricing" style="color:var(--fg,#fff);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center">Pricing</a><a href="/how-to" style="color:var(--fg,#fff);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center">How it works</a></nav><div style="display:flex;gap:10px"><a href="https://sy-nc.app" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--btn2-bg,rgba(0,0,0,.55));border:1px solid var(--line2,#3A3A3A);color:var(--fg,#fff);font-weight:500;font-size:16px;box-sizing:border-box;min-height:44px;padding:0 22px;font-size:15px;text-decoration:none">Log in</a><a href="https://sy-nc.app/auth/signup?utm_source=terms&amp;utm_medium=website" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--btn-bg,#fff);color:var(--btn-fg,#000);font-weight:600;font-size:16px;box-sizing:border-box;min-height:44px;padding:0 22px;font-size:15px;text-decoration:none">Start free</a></div></header>
+<main>
+<section style="position:relative;overflow:hidden;padding:clamp(72px,9vw,128px) 24px clamp(48px,6vw,80px)"><div aria-hidden="true" style="font-family:'Unbounded',sans-serif;font-weight:900;text-transform:uppercase;line-height:.8;white-space:nowrap;position:absolute;user-select:none;right:-3%;top:6%;font-size:clamp(90px,16vw,240px);color:var(--accent-text, #6FAFA2);transform:skewX(-20deg) scaleY(1.25);transform-origin:right top;opacity:.95">SERVICE</div><div style="max-width:1200px;margin:0 auto;position:relative;display:flex;flex-direction:column;gap:16px"><p style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;margin:0;color:var(--accent-text, #6FAFA2);color:var(--fg,#fff)">Last updated: 6 December 2026</p><h1 style="font-family:'Unbounded',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-0.02em;font-size:clamp(30px,4.4vw,58px);line-height:1.02;margin:0;color:var(--fg,#fff)">Terms of Service</h1><p style="font-size:18px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0);color:var(--soft,#D6D6D6);max-width:680px">The agreement between you and Sy-nc Workflows Limited for using Sy-nc.</p></div></section><section style="padding:0 24px clamp(56px,8vw,112px)"><div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;gap:56px;align-items:flex-start"><nav aria-label="On this page" style="background:var(--card,#0D0D0D);border:1px solid var(--line,#262626);border-radius:20px;box-sizing:border-box;padding:24px;flex:1 1 240px;display:flex;flex-direction:column"><p style="margin:0 0 8px;font-weight:600;font-size:15px">On this page</p><a href="#s0" style="color:var(--muted,#B0B0B0);font-size:14px;min-height:36px;display:flex;align-items:center">1. Who these Terms are between</a><a href="#s1" style="color:var(--muted,#B0B0B0);font-size:14px;min-height:36px;display:flex;align-items:center">2. The Service</a><a href="#s2" style="color:var(--muted,#B0B0B0);font-size:14px;min-height:36px;display:flex;align-items:center">3. Your account</a><a href="#s3" style="color:var(--muted,#B0B0B0);font-size:14px;min-height:36px;display:flex;align-items:center">4. Free trial, plans, and payment</a><a href="#s4" style="color:var(--muted,#B0B0B0);font-size:14px;min-height:36px;display:flex;align-items:center">5. Acceptable use</a><a href="#s5" style="color:var(--muted,#B0B0B0);font-size:14px;min-height:36px;display:flex;align-items:center">6. Your data</a><a href="#s6" style="color:var(--muted,#B0B0B0);font-size:14px;min-height:36px;display:flex;align-items:center">6a. How we process personal data for you</a><a href="#s7" style="color:var(--muted,#B0B0B0);font-size:14px;min-height:36px;display:flex;align-items:center">7. Connected third-party services</a><a href="#s8" style="color:var(--muted,#B0B0B0);font-size:14px;min-height:36px;display:flex;align-items:center">8. Availability</a><a href="#s9" style="color:var(--muted,#B0B0B0);font-size:14px;min-height:36px;display:flex;align-items:center">9. Our intellectual property</a><a href="#s10" style="color:var(--muted,#B0B0B0);font-size:14px;min-height:36px;display:flex;align-items:center">10. Suspension and termination</a><a href="#s11" style="color:var(--muted,#B0B0B0);font-size:14px;min-height:36px;display:flex;align-items:center">11. Disclaimers</a><a href="#s12" style="color:var(--muted,#B0B0B0);font-size:14px;min-height:36px;display:flex;align-items:center">12. Liability</a><a href="#s13" style="color:var(--muted,#B0B0B0);font-size:14px;min-height:36px;display:flex;align-items:center">13. Changes to these Terms</a><a href="#s14" style="color:var(--muted,#B0B0B0);font-size:14px;min-height:36px;display:flex;align-items:center">14. Governing law</a><a href="#s15" style="color:var(--muted,#B0B0B0);font-size:14px;min-height:36px;display:flex;align-items:center">15. Contact us</a></nav><div style="flex:999 1 560px;min-width:0"><div class="legal">
+<p class="lede">These Terms of Service (&ldquo;Terms&rdquo;) govern your use of Sy-nc, the software provided at sy-nc.app and sy-nc.co.uk (together, the &ldquo;Service&rdquo;). Sy-nc helps tradespeople and small businesses capture, organise, and respond to customer enquiries (&ldquo;leads&rdquo;). By creating an account or using the Service, you agree to these Terms.</p>
 
     <div class="meta">
       <div><strong>Provider:</strong> Sy-nc Workflows Limited, a company registered in England &amp; Wales (company no. 17349944)</div>
@@ -161,19 +85,19 @@
 
     <hr>
 
-    <h2>1. Who these Terms are between</h2>
+    <h2 id="s0">1. Who these Terms are between</h2>
     <p>These Terms are an agreement between you (or the business you represent) and <strong>Sy-nc Workflows Limited</strong>. If you are using Sy-nc on behalf of a business, you confirm you have authority to accept these Terms for that business, and &ldquo;you&rdquo; means that business.</p>
     <p>Sy-nc is a tool for business use. It is not intended for personal or household use, and it is not directed at children.</p>
 
-    <h2>2. The Service</h2>
+    <h2 id="s1">2. The Service</h2>
     <p>Sy-nc collects enquiries from the channels you choose to connect &mdash; such as your email inbox, your Facebook Page, your Instagram professional account, or a lead provider &mdash; and organises them as leads you can track, quote for, and book. Features vary by plan and may include AI assistance, quotes, calendar sync, reporting, and team access.</p>
     <p><strong>AI features are assistive only.</strong> Sy-nc may suggest which messages look like genuine enquiries and may draft suggested replies. These are suggestions: you decide what to send, and nothing is sent to your customers without your action. You are responsible for the content of anything you send.</p>
     <p>We may add, change, or remove features over time. If we make a change that materially reduces the core functionality of a paid plan, we will tell you in advance.</p>
 
-    <h2>3. Your account</h2>
+    <h2 id="s2">3. Your account</h2>
     <p>You must provide accurate information when creating an account and keep your login details secure. You are responsible for activity that happens under your account, including anything done by team members you invite. Tell us promptly at hello@sy-nc.co.uk if you believe your account has been compromised.</p>
 
-    <h2>4. Free trial, plans, and payment</h2>
+    <h2 id="s3">4. Free trial, plans, and payment</h2>
     <p><strong>Free trial.</strong> New accounts start with a 21-day free trial of our Organisation tier. No payment card is required. When the trial ends, your account moves automatically to our free Base plan &mdash; you are never charged automatically at the end of a trial.</p>
     <p><strong>Paid plans.</strong> If you choose a paid plan, subscription fees are billed in advance through our payment processor, Stripe, on the cycle shown at checkout. Prices are shown at the point of purchase and may include VAT where applicable.</p>
     <p><strong>Cancelling.</strong> You can cancel at any time from within the app. Your paid features continue until the end of the period you have already paid for, after which your account moves to the free Base plan. Except where required by law, we do not provide refunds for part-used periods.</p>
@@ -184,7 +108,7 @@
     <p><strong>The assistant&rsquo;s voice.</strong> You can choose the voice the assistant speaks in. If you would like it to sound like you, you can send us a recording of your voice. By sending us a recording you confirm that the voice is your own, or that it belongs to someone who works in your business and has agreed to this, and you give us permission to make a copy of that voice with our AI voice provider and to use it to answer calls to your Sy-nc Number. You must not send us a recording of anyone else&rsquo;s voice without their agreement. We use the voice only for your business&rsquo;s calls. We never offer it to another customer, and we never use it to train AI models or for marketing. Tell us at hello@sy-nc.co.uk at any time and we will stop using the voice and delete it and the recording. We also delete them within 30 days of your phone service ending. Whichever voice it uses, the assistant tells callers it is an automated assistant.</p>
     <p><strong>Changes to what is included.</strong> We may change the allowances and features included in a paid service at any time. If a change materially reduces what you are paying for, we will tell you before it applies, and you may cancel before it takes effect.</p>
 
-    <h2>5. Acceptable use</h2>
+    <h2 id="s4">5. Acceptable use</h2>
     <p>You agree not to:</p>
     <ul>
       <li>use the Service to send unsolicited bulk messages, spam, or anything unlawful, misleading, abusive, or harassing;</li>
@@ -196,13 +120,13 @@
     </ul>
     <p>We may suspend or terminate accounts that breach this section, where possible after telling you first.</p>
 
-    <h2>6. Your data</h2>
-    <p>You keep ownership of the information you put into Sy-nc and the customer information we handle for you. We process it to provide the Service, as described in our <a href="privacy.html">Privacy Policy</a>, which forms part of these Terms.</p>
+    <h2 id="s5">6. Your data</h2>
+    <p>You keep ownership of the information you put into Sy-nc and the customer information we handle for you. We process it to provide the Service, as described in our <a href="/privacy">Privacy Policy</a>, which forms part of these Terms.</p>
     <p>For customer data flowing through Sy-nc, you are generally the <strong>data controller</strong> and we act as your <strong>data processor</strong>. Section 6a sets out how we handle that data for you. You are responsible for having a lawful basis to process the personal data you bring into the Service, and for meeting your own obligations to the people whose data it is.</p>
     <p>You can export or delete your data at any time from within the app. Deleting your account permanently deletes your data as described in the Privacy Policy.</p>
 
-    <h2>6a. How we process personal data for you</h2>
-    <p>This section is the data processing agreement between you and us required by Article 28 of the UK GDPR. It applies to the personal data of your customers and enquirers that we process for you (&ldquo;your customer data&rdquo;). It does not cover your own account details, which we handle as a controller under our <a href="privacy.html">Privacy Policy</a>. If anything in this section conflicts with the rest of these Terms, this section applies.</p>
+    <h2 id="s6">6a. How we process personal data for you</h2>
+    <p>This section is the data processing agreement between you and us required by Article 28 of the UK GDPR. It applies to the personal data of your customers and enquirers that we process for you (&ldquo;your customer data&rdquo;). It does not cover your own account details, which we handle as a controller under our <a href="/privacy">Privacy Policy</a>. If anything in this section conflicts with the rest of these Terms, this section applies.</p>
     <p><strong>What we process, and why.</strong></p>
     <ul>
       <li><strong>Purpose and nature:</strong> capturing, organising and responding to enquiries for your business, including reading connected inboxes and messages, answering and recording calls to your Sy-nc Number where you have switched this on, transcribing and summarising them, and sending texts and follow-ups you have set up.</li>
@@ -219,7 +143,7 @@
       <li>help you, as far as we reasonably can, to respond to people exercising their data protection rights (such as asking for a copy of a call recording or for it to be deleted), and with any data protection impact assessment or consultation with the ICO about your use of the Service. If someone contacts us directly about data we hold for you, we will pass the request to you;</li>
       <li>give you the information you reasonably need to show that we meet these commitments, and allow an audit by you or an auditor you appoint (bound by confidentiality), at your cost, no more than once a year and with at least 30 days&rsquo; notice, unless a regulator requires it or after a breach. We may meet a request by providing reports or certifications from us or our providers where these cover what you need.</li>
     </ul>
-    <p><strong>Sub-processors.</strong> You give us general permission to use other companies to help provide the Service (sub-processors). The current list is in section 6 of our <a href="privacy.html">Privacy Policy</a>, and full details of any listed provider are available from hello@sy-nc.co.uk. We put a written contract in place with each sub-processor that protects your customer data to the same standard as this section, and we remain responsible to you for what they do. Before we add or replace a sub-processor that handles your customer data, we will update that list and tell you by email or in the Service, where we reasonably can at least 10 days beforehand. If you object on reasonable data protection grounds, tell us within that time and we will try to resolve it. If we cannot, you may cancel the affected paid service and we will refund any part of it you have paid for but not yet used.</p>
+    <p><strong>Sub-processors.</strong> You give us general permission to use other companies to help provide the Service (sub-processors). The current list is in section 6 of our <a href="/privacy">Privacy Policy</a>, and full details of any listed provider are available from hello@sy-nc.co.uk. We put a written contract in place with each sub-processor that protects your customer data to the same standard as this section, and we remain responsible to you for what they do. Before we add or replace a sub-processor that handles your customer data, we will update that list and tell you by email or in the Service, where we reasonably can at least 10 days beforehand. If you object on reasonable data protection grounds, tell us within that time and we will try to resolve it. If we cannot, you may cancel the affected paid service and we will refund any part of it you have paid for but not yet used.</p>
     <p><strong>Transfers outside the UK.</strong> Some sub-processors handle data outside the UK, including the AI voice provider in the United States that answers missed calls when you switch the assistant on. We only transfer your customer data where the transfer is protected as UK data protection law requires, for example by an adequacy decision or the UK International Data Transfer Addendum to the EU Standard Contractual Clauses.</p>
     <p><strong>When you leave.</strong> When you delete your account, or within 90 days of your account closing for any other reason, we delete your customer data, unless the law requires us to keep it. You can export it from the app before then. Copies in our providers&rsquo; encrypted backups are overwritten on their standard cycles and are not used in the meantime.</p>
     <p><strong>Your responsibilities.</strong> You are responsible for:</p>
@@ -232,27 +156,27 @@
     </ul>
     <p>Each of us remains responsible for our own compliance with data protection law. The limits in section 12 apply to this section.</p>
 
-    <h2>7. Connected third-party services</h2>
+    <h2 id="s7">7. Connected third-party services</h2>
     <p>Sy-nc connects to services you choose &mdash; for example Google (Gmail and Calendar), Microsoft (Outlook), Meta (Facebook Pages and Instagram), Checkatrade, and Stripe. Those services are controlled by them, not by us, and your use of them remains subject to their own terms and policies.</p>
     <p>You are responsible for having the right to connect the accounts, Pages, and inboxes you connect. We access only what is needed to provide the features described, and only while the connection is active. If a provider changes or withdraws access, some features may stop working; we will restore or replace them where we reasonably can.</p>
 
-    <h2>8. Availability</h2>
+    <h2 id="s8">8. Availability</h2>
     <p>We work to keep Sy-nc available and reliable, but we do not guarantee uninterrupted service. Access may be interrupted for maintenance, updates, or reasons beyond our control, including failures at the third-party services we depend on.</p>
     <p>Sy-nc is a tool to help you manage enquiries; it is not a guarantee that every enquiry will be captured. Message delivery depends on the connected platforms. You remain responsible for monitoring your own channels for anything business-critical.</p>
 
-    <h2>9. Our intellectual property</h2>
+    <h2 id="s9">9. Our intellectual property</h2>
     <p>Sy-nc, including its software, design, branding, and content, belongs to Sy-nc Workflows Limited and is protected by intellectual-property law. These Terms grant you a limited, non-exclusive, non-transferable right to use the Service while your account is active. They do not transfer any ownership to you.</p>
     <p>If you send us feedback or suggestions, we may use them to improve the Service without obligation to you.</p>
 
-    <h2>10. Suspension and termination</h2>
+    <h2 id="s10">10. Suspension and termination</h2>
     <p>You may stop using Sy-nc and delete your account at any time. We may suspend or terminate your access if you breach these Terms, if required by law, or if continuing would create a security or legal risk &mdash; giving you notice and an opportunity to put things right where it is reasonable to do so.</p>
     <p>If we terminate your account without cause, we will refund any pre-paid fees covering the period after termination.</p>
 
-    <h2>11. Disclaimers</h2>
+    <h2 id="s11">11. Disclaimers</h2>
     <p>Except as expressly stated in these Terms, and to the fullest extent permitted by law, the Service is provided &ldquo;as is&rdquo; without warranties of any kind, whether express or implied, including implied warranties of satisfactory quality, fitness for a particular purpose, and non-infringement.</p>
     <p>AI-generated suggestions may be inaccurate or incomplete. You should review them before relying on or sending them.</p>
 
-    <h2>12. Liability</h2>
+    <h2 id="s12">12. Liability</h2>
     <p>Nothing in these Terms limits or excludes our liability for death or personal injury caused by our negligence, for fraud or fraudulent misrepresentation, or for anything else that cannot lawfully be limited or excluded.</p>
     <p>Subject to that, and because Sy-nc is supplied for business use:</p>
     <ul>
@@ -261,39 +185,18 @@
     </ul>
     <p>You are responsible for keeping your own records of business-critical information.</p>
 
-    <h2>13. Changes to these Terms</h2>
+    <h2 id="s13">13. Changes to these Terms</h2>
     <p>We may update these Terms from time to time. We will post the updated version here and revise the &ldquo;Last updated&rdquo; date above. If a change materially affects your rights, we will notify you within the Service or by email before it takes effect. Continuing to use the Service after that means you accept the updated Terms.</p>
 
-    <h2>14. Governing law</h2>
+    <h2 id="s14">14. Governing law</h2>
     <p>These Terms are governed by the laws of England and Wales, and the courts of England and Wales have exclusive jurisdiction over any dispute arising from them.</p>
 
-    <h2>15. Contact us</h2>
+    <h2 id="s15">15. Contact us</h2>
     <p>Questions about these Terms? Contact us at hello@sy-nc.co.uk.</p>
-
-  </div>
-</article>
-
-<!-- FOOTER -->
-<footer class="sf">
-  <div class="sf-in">
-    <div class="sf-top">
-      <a href="/"><img src="assets/sync-footer.png" alt="Sy-nc home"></a>
-      <span class="sf-tag">Everything, connected.</span>
-    </div>
-    <nav class="sf-links" aria-label="Footer">
-      <a href="/">Home</a>
-      <a href="/#apps">The app</a>
-      <a href="/receptionist">AI receptionist</a>
-      <a href="/#pricing">Pricing</a>
-      <a href="/trades">For trades</a>
-      <a href="/how-to">How it works</a>
-      <a href="https://sy-nc.app">Log in</a>
-      <a href="mailto:hello@sy-nc.co.uk">hello@sy-nc.co.uk</a>
-    </nav>
-    <p class="sf-legal">&copy; 2026 Sy-nc. Smart software for small businesses. &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a></p>
-  </div>
-</footer>
-
-<script>document.querySelectorAll(".sn-links a").forEach(function(a){a.addEventListener("click",function(){var t=document.getElementById("sn-toggle");if(t)t.checked=false;});});</script>
+</div></div></div></section>
+</main>
+<footer style="font-family:'Poppins',sans-serif;background:var(--bg,#000);color:var(--fg,#fff);border-top:1px solid var(--line,#262626);overflow:hidden"><div style="max-width:1200px;margin:0 auto;padding:64px 24px 40px;display:flex;flex-wrap:wrap;gap:40px 48px"><div style="flex:2 1 280px;display:flex;flex-direction:column;gap:14px"><img src="/assets/sync-lockup-reverse.png" alt="Sy-nc" style="height:40px;width:auto;align-self:flex-start;display:var(--logo-dark,block)"><img src="/assets/sync-lockup-navy.png" alt="Sy-nc" style="height:40px;width:auto;align-self:flex-start;display:var(--logo-light,none)"><p style="margin:0;font-size:15px;color:var(--muted,#B0B0B0)">Everything, connected.</p><a href="mailto:hello@sy-nc.co.uk" style="color:var(--fg,#fff);font-size:15px;min-height:44px;display:inline-flex;align-items:center;align-self:flex-start">hello@sy-nc.co.uk</a></div><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 150px"><p style="margin:0 0 8px;font-weight:600;font-size:15px;color:var(--fg,#fff)">Product</p><a href="/#apps" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">The app</a><a href="/receptionist" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">AI receptionist</a><a href="/pricing" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">Pricing</a></div><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 150px"><p style="margin:0 0 8px;font-weight:600;font-size:15px;color:var(--fg,#fff)">Learn</p><a href="/how-to" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">How it works</a><a href="/how-to" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">How-to videos</a><a href="/#demo" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">Book a demo</a></div><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 150px"><p style="margin:0 0 8px;font-weight:600;font-size:15px;color:var(--fg,#fff)">Account</p><a href="https://sy-nc.app" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">Log in</a><a href="https://sy-nc.app/auth/signup?utm_source=terms&amp;utm_medium=website" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">Start free</a></div><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 150px"><p style="margin:0 0 8px;font-weight:600;font-size:15px;color:var(--fg,#fff)">Legal</p><a href="/privacy" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">Privacy Policy</a><a href="/terms" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">Terms of Service</a></div></div><p style="max-width:1200px;margin:0 auto;padding:0 24px 28px;font-size:13px;color:var(--muted,#B0B0B0);box-sizing:border-box">© 2026 Sy-nc</p><div aria-hidden="true" style="font-family:'Unbounded',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(34px,9vw,134px);line-height:.86;white-space:nowrap;padding:0 16px;margin-bottom:-0.2em;color:var(--accent-text, #6FAFA2)">Everything,<br>connected.</div></footer>
+</div>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
