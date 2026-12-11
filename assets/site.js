@@ -174,4 +174,19 @@
       });
     })(forms[f]);
   }
+  // ---- Floating "Book your free demo" button, bottom right on every page ----
+  // Goes to the demo form on the home page; tucks away while that form is on screen.
+  (function () {
+    var demo = document.getElementById('demo');
+    var fab = document.createElement('a');
+    fab.className = 'demo-fab';
+    fab.href = demo ? '#demo' : '/#demo';
+    fab.textContent = 'Book your free demo';
+    document.body.appendChild(fab);
+    if (demo && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        fab.classList.toggle('is-hidden', entries[0].isIntersecting);
+      }, { threshold: 0.25 }).observe(demo);
+    }
+  })();
 })();
