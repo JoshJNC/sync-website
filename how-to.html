@@ -1,422 +1,76 @@
-<!DOCTYPE html>
-<html lang="en-GB">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How-to videos — Sy-nc help and quick guides</title>
 <meta name="description" content="Short how-to videos for every part of Sy-nc: connecting your email, replying with AI, chasing quotes, quotes and invoices, booking visits, your Sy-nc Number and AI receptionist. Most are under 20 seconds.">
-<link rel="canonical" href="https://sy-nc.co.uk/how-to.html">
+<link rel="canonical" href="https://sy-nc.co.uk/how-to">
 <meta property="og:title" content="Sy-nc how-to videos">
 <meta property="og:description" content="Every part of Sy-nc in a video shorter than a cup of tea.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://sy-nc.co.uk/how-to.html">
+<meta property="og:url" content="https://sy-nc.co.uk/how-to">
 <meta property="og:image" content="https://sy-nc.co.uk/assets/howto/ai-reply.jpg">
-<link rel="icon" href="assets/favicon.ico">
+<link rel="icon" href="/assets/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Unbounded:wght@700;800;900&display=swap">
 <style>
-  :root{--navy:#1A2E3C;--sand:#F2E8DB;--teal:#6FAFA2;--coral:#E3977C;--grey:#6B6660;--white:#FFFFFF;--radius:8px;--maxw:1140px}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:'Poppins',system-ui,sans-serif;color:var(--navy);background:var(--sand);line-height:1.6;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{font-family:'Lora',Georgia,serif;line-height:1.15;font-weight:600}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-  .btn{display:inline-block;font-weight:500;font-size:1rem;padding:16px 32px;border-radius:var(--radius);cursor:pointer;border:2px solid transparent;transition:.18s ease;text-align:center;font-family:inherit}
-  .btn-primary{background:var(--teal);color:var(--navy)}
-  .btn-primary:hover{background:#5e9d90;transform:translateY(-1px)}
-  .btn-lg{font-size:1.08rem;padding:18px 40px}
-
-  /* NAV */
-  header.nav{position:sticky;top:0;z-index:50;background:rgba(242,232,219,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(107,102,96,.18)}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:88px;gap:16px}
-  .nav img{height:50px;width:auto;display:block}
-  .nav-links{display:flex;align-items:center;gap:26px;font-size:.95rem;font-weight:500}
-  .nav-links a.txt:hover{color:var(--teal)}
-  .nav-cta{padding:11px 22px;font-size:.92rem}
-  @media(max-width:720px){.nav-links a.txt{display:none}}
-
-  /* HERO */
-  .hero{background:var(--navy);color:var(--sand);padding:72px 0 76px;position:relative;overflow:hidden}
-  .hero::after{content:"";position:absolute;right:-120px;top:-80px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(111,175,162,.22),transparent 70%)}
-  .hero .wrap{position:relative;z-index:2}
-  .eyebrow{display:inline-block;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:18px}
-  .hero h1{font-size:clamp(2.4rem,5vw,3.6rem);margin-bottom:16px}
-  .hero p.lead{font-size:clamp(1.02rem,1.9vw,1.2rem);color:rgba(242,232,219,.85);max-width:56ch;font-weight:300}
-  .hero-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-  .hero-links a{border:1px solid rgba(242,232,219,.35);border-radius:999px;padding:8px 18px;font-size:.9rem;color:rgba(242,232,219,.9)}
-  .hero-links a:hover{background:rgba(242,232,219,.1)}
-
-  section{padding:72px 0}
-  .on-white{background:var(--white)}
-
-  /* FEATURED */
-  .featured{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
-  .featured .frame{border-radius:14px;overflow:hidden;background:#000;box-shadow:0 18px 44px rgba(26,46,60,.16)}
-  .featured video{width:100%;display:block;aspect-ratio:16/9}
-  .featured h2{font-size:clamp(1.7rem,3vw,2.2rem);margin-bottom:12px}
-  .featured p{color:var(--grey);margin-bottom:12px}
-  .featured .tag{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
-
-  /* LIBRARY */
-  .lib-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
-  .lib-head h2{font-size:clamp(1.8rem,3.4vw,2.4rem)}
-  .lib-head p{color:var(--grey)}
-  .search{position:relative;min-width:260px;flex:0 1 320px}
-  .search input{width:100%;padding:13px 16px 13px 42px;border:1px solid rgba(107,102,96,.3);border-radius:999px;font-family:inherit;font-size:.98rem;background:#fff;color:var(--navy)}
-  .search input:focus{outline:none;border-color:var(--teal)}
-  .search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--grey);fill:none;stroke-width:2}
-  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
-  .filters button{font-family:inherit;font-size:.92rem;font-weight:500;padding:9px 18px;border-radius:999px;border:1px solid rgba(107,102,96,.25);background:#fff;color:var(--navy);cursor:pointer;transition:.15s}
-  .filters button:hover{border-color:var(--navy)}
-  .filters button.on{background:var(--navy);color:var(--sand);border-color:var(--navy)}
-  .filters button .n{opacity:.6;margin-left:4px;font-weight:400}
-
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .card{background:#fff;border:1px solid rgba(107,102,96,.16);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:.18s ease;text-align:left;font-family:inherit;color:inherit;padding:0}
-  .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(26,46,60,.12)}
-  .card:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-  .thumb{position:relative;aspect-ratio:16/9;background:var(--navy);overflow:hidden}
-  .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:.3s}
-  .card:hover .thumb img{transform:scale(1.03)}
-  .thumb .play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(26,46,60,.85);display:flex;align-items:center;justify-content:center}
-  .thumb .play svg{width:20px;height:20px;fill:var(--sand);margin-left:3px}
-  .thumb .dur{position:absolute;right:10px;bottom:10px;background:rgba(26,46,60,.88);color:var(--sand);font-size:.78rem;font-weight:500;padding:3px 9px;border-radius:6px}
-  .card .body{padding:18px 20px 22px}
-  .card .cat{font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
-  .card h3{font-family:'Poppins',sans-serif;font-size:1.06rem;font-weight:600;margin-bottom:6px}
-  .card p{color:var(--grey);font-size:.93rem;line-height:1.5}
-  .empty{display:none;text-align:center;color:var(--grey);padding:40px 0}
-
-  /* PLAYER */
-  dialog{margin:auto;border:none;border-radius:16px;padding:0;width:min(920px,94vw);max-height:94vh;background:#fff;color:var(--navy);box-shadow:0 30px 80px rgba(0,0,0,.4)}
-  dialog::backdrop{background:rgba(15,29,39,.72)}
-  dialog video{width:100%;display:block;aspect-ratio:16/9;background:#000}
-  .dlg-body{padding:22px 26px 26px;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:start}
-  .dlg-body .cat{font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
-  .dlg-body h3{font-size:1.5rem;grid-column:1}
-  .dlg-body ol{grid-column:1 / -1;margin:8px 0 0 20px;color:var(--grey);font-size:.97rem}
-  .dlg-body ol li{padding:2px 0}
-  .dlg-close{grid-column:2;grid-row:1 / span 2;align-self:start;background:var(--sand);border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.3rem;color:var(--navy)}
-  .dlg-nav{display:flex;justify-content:space-between;gap:12px;padding:0 26px 22px}
-  .dlg-nav button{font-family:inherit;font-size:.92rem;font-weight:500;background:none;border:1px solid rgba(107,102,96,.3);border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--navy)}
-  .dlg-nav button:hover{border-color:var(--navy)}
-  .dlg-nav button[hidden]{display:none}
-
-  /* HELP CTA */
-  .help{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .help .box{background:var(--sand);border-radius:14px;padding:28px}
-  .help h3{font-family:'Poppins',sans-serif;font-size:1.06rem;font-weight:600;margin-bottom:6px}
-  .help p{color:var(--grey);font-size:.94rem;margin-bottom:12px}
-  .help a.link{color:var(--teal);font-weight:600;font-size:.95rem}
-
-  .final{background:var(--navy);color:var(--sand);text-align:center}
-  .final h2{font-size:clamp(1.9rem,3.8vw,2.6rem);color:var(--sand);margin-bottom:14px}
-  .final p{color:rgba(242,232,219,.78);max-width:52ch;margin:0 auto 30px}
-  .reassure{margin-top:20px;font-size:.95rem;color:rgba(242,232,219,.65)}
-  .reassure span{white-space:nowrap}
-  .reassure span+span::before{content:"·";margin:0 10px;color:var(--teal)}
-  footer{background:var(--navy);color:rgba(242,232,219,.7);padding:44px 0 34px;border-top:1px solid rgba(242,232,219,.12)}
-  .foot-inner{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-  footer img{height:42px}
-  .foot-tag{font-family:'Lora',serif;font-style:italic;font-size:1rem}
-  .foot-legal{font-size:.85rem;color:rgba(242,232,219,.5);margin-top:22px;text-align:center}
-  .foot-legal a{color:rgba(242,232,219,.7)}
-
-  @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.featured{grid-template-columns:1fr}.help{grid-template-columns:1fr}}
-  @media(max-width:620px){.grid{grid-template-columns:1fr}section{padding:56px 0}.search{flex:1 1 100%}.dlg-body{padding:18px}.reassure span{display:block}.reassure span+span::before{content:none;margin:0}}
-  /* SITE NAV: shared across every page. Keep identical in index, receptionist, trades, privacy, terms. */
-  html{scroll-padding-top:96px}
-  .site-nav{position:sticky;top:0;z-index:60;background:rgba(242,232,219,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(107,102,96,.18);font-family:'Poppins',system-ui,sans-serif}
-  .site-nav .sn-inner{max-width:1140px;margin:0 auto;padding:0 24px;height:88px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-  .site-nav .sn-logo img{height:50px;width:auto;display:block}
-  .site-nav .sn-links{display:flex;align-items:center;gap:26px}
-  .site-nav .sn-links a{font-size:.95rem;font-weight:500;color:#6B6660;text-decoration:none;transition:color .15s;white-space:nowrap}
-  .site-nav .sn-links a:hover,.site-nav .sn-links a.active{color:#1A2E3C}
-  .site-nav .sn-links a.active{box-shadow:inset 0 -2px 0 #6FAFA2}
-  .site-nav .sn-cta{display:inline-block;background:#6FAFA2;color:#1A2E3C !important;padding:11px 22px;border-radius:8px;font-size:.92rem;font-weight:500;text-decoration:none;box-shadow:none !important;transition:.18s ease}
-  .site-nav .sn-cta:hover{background:#5e9d90}
-  .site-nav .sn-toggle,.site-nav .sn-burger{display:none}
-  @media(max-width:1180px){.site-nav .sn-links{gap:20px}}
-  @media(max-width:1060px){
-    .site-nav .sn-inner{height:72px}
-    .site-nav .sn-logo img{height:42px}
-    .site-nav .sn-burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;cursor:pointer;margin-left:auto}
-    .site-nav .sn-burger span{display:block;height:2px;width:24px;margin:0 auto;background:#1A2E3C;border-radius:2px;transition:.2s}
-    .site-nav .sn-links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#F2E8DB;border-bottom:1px solid rgba(107,102,96,.18);padding:8px 24px 20px;box-shadow:0 12px 24px rgba(26,46,60,.08)}
-    .site-nav .sn-links a{padding:13px 0;border-bottom:1px solid rgba(107,102,96,.12);font-size:1rem}
-    .site-nav .sn-links a.active{box-shadow:none}
-    .site-nav .sn-links a.sn-cta{margin-top:14px;text-align:center;border-bottom:0;padding:14px 22px}
-    .site-nav .sn-toggle:checked ~ .sn-links{display:flex}
-    .site-nav .sn-toggle:checked + .sn-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-    .site-nav .sn-toggle:checked + .sn-burger span:nth-child(2){opacity:0}
-    .site-nav .sn-toggle:checked + .sn-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  }
-
-  /* ── SHARED FOOTER (same on every page) ── */
-  footer.sf{background:#1A2E3C;color:rgba(242,232,219,.7);padding:46px 0 34px;font-family:'Poppins',system-ui,sans-serif}
-  .sf-in{max-width:1140px;margin:0 auto;padding:0 24px}
-  .sf-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-  .sf-top img{height:42px;display:block}
-  .sf-tag{font-family:'Lora',Georgia,serif;font-style:italic;font-size:1rem}
-  .sf-links{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(242,232,219,.12)}
-  .sf-links a{color:rgba(242,232,219,.82);font-size:.92rem;text-decoration:none}
-  .sf-links a:hover{color:#6FAFA2}
-  .sf-legal{font-size:.84rem;color:rgba(242,232,219,.5);margin-top:18px}
-  .sf-legal a{color:rgba(242,232,219,.7);text-decoration:none}
+body{margin:0;background:var(--bg,#000)}
+a{color:var(--fg,#fff);text-decoration:none}a:hover{opacity:.78}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+input::placeholder,textarea::placeholder{color:#8A8A8A}
+@media(max-width:820px){.hero-tile{display:none}}
+.inf{position:absolute;left:50%;top:46%;width:min(80%,920px);aspect-ratio:1059/469;margin:calc(min(80%,920px) * -0.2214) 0 0 calc(min(80%,920px) * -0.5);-webkit-mask:url(/assets/sync-icon-mark.png) center/contain no-repeat;mask:url(/assets/sync-icon-mark.png) center/contain no-repeat;animation:inf-zoom 36s linear infinite;will-change:transform,opacity}
+@keyframes inf-zoom{0%{transform:scale(.16);opacity:0}8%{opacity:1}25%{transform:scale(.36)}50%{transform:scale(.8)}75%{transform:scale(1.8)}88%{opacity:1}100%{transform:scale(4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.inf{animation:none}}
+[data-root]{position:relative;z-index:0}
+.bgmark{position:absolute;aspect-ratio:1059/469;-webkit-mask:url(/assets/sync-icon-mark.png) center/contain no-repeat;mask:url(/assets/sync-icon-mark.png) center/contain no-repeat;background:var(--bgmark,#131F28)}
+main section[style*="background:var(--bg"]{background:transparent!important}
+body,[data-root]{transition:background-color .6s,color .6s}
+a[style*="999px"]:hover,button[style*="999px"]:hover,header nav a:hover,footer a:hover{opacity:1}
+header nav a{position:relative}
+header nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;border-radius:2px;background:var(--accent-text,#6FAFA2);scale:0 1;transform-origin:left center}
+header nav a:hover::after{scale:1 1}
+footer a:hover{color:var(--fg,#fff)!important}
+summary:hover{color:var(--accent-text,#6FAFA2)}
+details[open] summary span{rotate:45deg}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-text,#6FAFA2);outline-offset:1px}
+a[style*="999px"]:hover,button[style*="999px"]:hover{box-shadow:0 10px 28px -10px var(--accent-text,#6FAFA2)}
+a[style*="999px"]:active,button[style*="999px"]:active{box-shadow:none;filter:brightness(.88)}
+span[style*="min-height:44px"]:hover{border-color:var(--accent-text,#6FAFA2)!important}
+[style*="border-radius:20px"]:not(form):not(nav):hover,[style*="border-radius: 20px"]:not(form):not(nav):hover{border-color:var(--accent-text,#6FAFA2)!important;box-shadow:0 18px 40px -24px var(--accent-text,#6FAFA2)}
+.hero-tile:hover{box-shadow:0 16px 40px -12px rgba(0,0,0,.55);z-index:3}
+@media(prefers-reduced-motion:no-preference){
+a[style*="999px"],button[style*="999px"],span[style*="min-height:44px"]{transition:translate .2s,scale .15s,box-shadow .25s,border-color .2s,filter .15s}
+a[style*="999px"]:hover,button[style*="999px"]:hover,span[style*="min-height:44px"]:hover{translate:0 -2px}
+a[style*="999px"]:active,button[style*="999px"]:active{translate:0 0;scale:.95}
+[style*="border-radius:20px"]:not(form):not(nav),[style*="border-radius: 20px"]:not(form):not(nav){transition:translate .25s,scale .15s,box-shadow .3s,border-color .25s}
+[style*="border-radius:20px"]:not(form):not(nav):hover,[style*="border-radius: 20px"]:not(form):not(nav):hover{translate:0 -4px}
+[style*="border-radius:20px"]:not(form):not(nav):not(details):active{scale:.985}
+.hero-tile{transition:scale .25s,box-shadow .25s}.hero-tile:hover{scale:1.06}
+header nav a::after{transition:scale .25s}
+footer a{transition:translate .2s,color .2s}footer a:hover{translate:4px 0}
+[style*="border-radius:28px"] img{transition:scale .6s}[style*="border-radius:28px"]:hover img{scale:1.03}
+p[style*="skewX(-10deg)"]{transition:scale .3s,rotate .3s}p[style*="skewX(-10deg)"]:hover{scale:1.06;rotate:2deg}
+a[aria-label="Sy-nc home"] img{transition:scale .3s}a[aria-label="Sy-nc home"]:hover img{scale:1.05}a[aria-label="Sy-nc home"]:active img{scale:.96}
+a span[aria-hidden="true"][style*="56px"]{transition:scale .25s}a:hover span[aria-hidden="true"][style*="56px"]{scale:1.14}
+details summary span{transition:rotate .25s}details[open] p{animation:faq-in .3s ease}
+@keyframes faq-in{from{opacity:0;translate:0 -6px}}
+}
+[data-theme="light"]{--bg:#F2E8DB;--fg:#1A2E3C;--card:#FBF7F0;--card2:#E9DECD;--panel:#FFFFFF;--line:#D9CCB9;--line2:#B9AC98;--muted:#5C5750;--soft:#2F4250;--btn-bg:#1A2E3C;--btn-fg:#F2E8DB;--btn2-bg:rgba(255,255,255,.65);--coral:#B4583A;--sandnum:#1A2E3C;--infq:#1A2E3C;--scrim:rgba(242,232,219,.94);--scrim0:rgba(242,232,219,0);--logo-dark:none;--logo-light:block;--bgmark:#E8DBC7}
 </style>
+<script>(function(){var m=null;try{m=localStorage.getItem('sync-theme')}catch(e){}if(m!=='light'&&m!=='dark'){var h=new Date().getHours();m=h>=7&&h<19?'light':'dark'}var d=document.documentElement;d.setAttribute('data-theme',m);d.style.setProperty('--accent-text',m==='light'?'#385851':'#6FAFA2')})()</script>
 </head>
 <body>
-
-<header class="site-nav">
-  <div class="sn-inner">
-    <a class="sn-logo" href="/"><img src="assets/sync-nav.png" alt="Sy-nc home"></a>
-    <input type="checkbox" id="sn-toggle" class="sn-toggle" aria-hidden="true" tabindex="-1">
-    <label for="sn-toggle" class="sn-burger" aria-label="Open menu"><span></span><span></span><span></span></label>
-    <nav class="sn-links" aria-label="Main">
-      <a href="/#apps">The app</a>
-      <a href="/receptionist">AI receptionist</a>
-      <a href="/#pricing">Pricing</a>
-      <a href="/how-to" class="active" aria-current="page">How it works</a>
-      <a href="/trades">For trades</a>
-      <a href="https://sy-nc.app/auth/signup?utm_source=howto&amp;utm_medium=website" class="sn-cta">Start free</a>
-    </nav>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Help &amp; guides</span>
-    <h1>How-to videos</h1>
-    <p class="lead">Every part of Sy-nc in a video shorter than it takes to boil the kettle. Pick what you want to do, watch it once, and get back to work.</p>
-    <div class="hero-links">
-      <a href="#library">All videos</a>
-      <a href="receptionist.html">The AI receptionist</a>
-      <a href="mailto:hello@sy-nc.co.uk">Ask a question</a>
-    </div>
-  </div>
-</section>
-
-<!-- FEATURED -->
-<section class="on-white">
-  <div class="wrap featured">
-    <div class="frame">
-      <video controls playsinline preload="metadata" poster="assets/sync-fast-demo-poster.jpg">
-        <source src="assets/sync-fast-demo.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div>
-      <span class="tag">New to Sy-nc? Start here</span>
-      <h2>The whole app in 35 seconds</h2>
-      <p>A quick run through the board, the Phone page, your AI receptionist, replying with AI and automatic chasing.</p>
-      <p>Then pick any video below to see exactly how each part works.</p>
-    </div>
-  </div>
-</section>
-
-<!-- LIBRARY -->
-<section id="library">
-  <div class="wrap">
-    <div class="lib-head">
-      <div>
-        <h2>Quick guides</h2>
-        <p>Short and captioned, so they work with the sound off.</p>
-      </div>
-      <label class="search">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input type="search" id="q" placeholder="Search, e.g. invoice" aria-label="Search the videos">
-      </label>
-    </div>
-    <div class="filters" id="filters" role="tablist" aria-label="Filter videos by topic"></div>
-    <div class="grid" id="grid"></div>
-    <p class="empty" id="empty">No videos match that yet. <a href="mailto:hello@sy-nc.co.uk?subject=How-to%20video%20request" style="color:var(--teal);font-weight:600">Tell us what you'd like to see</a> and we'll make one.</p>
-  </div>
-</section>
-
-<!-- HELP -->
-<section class="on-white">
-  <div class="wrap help">
-    <div class="box">
-      <h3>Still stuck?</h3>
-      <p>Press Support in the bottom corner of the app and tell us what's going on. You'll get a real person.</p>
-      <a class="link" href="https://sy-nc.app">Open Sy-nc &rarr;</a>
-    </div>
-    <div class="box">
-      <h3>Rather be shown?</h3>
-      <p>Book fifteen minutes and we'll set it up with you over the phone, so you can watch it being done.</p>
-      <a class="link" href="trades.html#contact">Ask for a call back &rarr;</a>
-    </div>
-    <div class="box">
-      <h3>Want a video we haven't made?</h3>
-      <p>Tell us what you're trying to do and we'll add a guide for it.</p>
-      <a class="link" href="mailto:hello@sy-nc.co.uk?subject=How-to%20video%20request">Email hello@sy-nc.co.uk &rarr;</a>
-    </div>
-  </div>
-</section>
-
-<section class="final">
-  <div class="wrap">
-    <h2>Not using Sy-nc yet?</h2>
-    <p>Twenty-one days free on the top plan. Everything, connected.</p>
-    <a href="https://sy-nc.app/auth/signup?utm_source=howto&amp;utm_medium=help" class="btn btn-primary btn-lg">Start free</a>
-    <p class="reassure"><span>No card needed</span><span>No contract</span><span>Cancel any time</span></p>
-  </div>
-</section>
-
-<footer class="sf">
-  <div class="sf-in">
-    <div class="sf-top">
-      <a href="/"><img src="assets/sync-footer.png" alt="Sy-nc home"></a>
-      <span class="sf-tag">Everything, connected.</span>
-    </div>
-    <nav class="sf-links" aria-label="Footer">
-      <a href="/">Home</a>
-      <a href="/#apps">The app</a>
-      <a href="/receptionist">AI receptionist</a>
-      <a href="/#pricing">Pricing</a>
-      <a href="/trades">For trades</a>
-      <a href="/how-to">How it works</a>
-      <a href="https://sy-nc.app">Log in</a>
-      <a href="mailto:hello@sy-nc.co.uk">hello@sy-nc.co.uk</a>
-    </nav>
-    <p class="sf-legal">&copy; 2026 Sy-nc. Smart software for small businesses. &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a></p>
-  </div>
-</footer>
-
-<!-- PLAYER -->
-<dialog id="player" aria-labelledby="p-title">
-  <video id="p-video" controls playsinline></video>
-  <div class="dlg-body">
-    <span class="cat" id="p-cat"></span>
-    <button class="dlg-close" id="p-close" aria-label="Close">&times;</button>
-    <h3 id="p-title"></h3>
-    <ol id="p-steps"></ol>
-  </div>
-  <div class="dlg-nav">
-    <button id="p-prev">&larr; <span></span></button>
-    <button id="p-next"><span></span> &rarr;</button>
-  </div>
-</dialog>
-
-<script>
-  /* ===================================================================
-     THE VIDEO LIST. To add a guide: drop slug.mp4 + slug.jpg into
-     assets/howto/ and add a line here. Order = order on the page.
-     =================================================================== */
-  var CATS = ["Getting started", "Leads & email", "Quotes & invoices", "Calendar", "Phone", "Reports"];
-  var VIDEOS = [
-    {slug:"connect-email", cat:"Getting started", title:"Connect your email", dur:"0:13",
-     desc:"Link Gmail or Outlook so new enquiries land on your board by themselves.",
-     steps:["Open Setup in the menu","Choose Gmail or Outlook and sign in","New jobs are picked out of your inbox"]},
-    {slug:"leads-board", cat:"Getting started", title:"Find your way around the board", dur:"0:15",
-     desc:"Your numbers, filters and the NEXT column that tells you what to do.",
-     steps:["Your numbers at a glance","Filter leads by stage","NEXT tells you what to do","Click any lead to open it"]},
-    {slug:"add-lead", cat:"Leads & email", title:"Add a lead by hand", dur:"0:14",
-     desc:"Someone rang your own mobile or stopped you on a job? Pop them on the board.",
-     steps:["Click Add Lead","Fill in what you know","Add a date to book it in, or leave it blank","Click Add Lead and it's on your board"]},
-    {slug:"ai-reply", cat:"Leads & email", title:"Reply to an enquiry with AI", dur:"0:15",
-     desc:"Get a friendly reply written in seconds, ready to check and send.",
-     steps:["Open the enquiry","Click Draft Email, then Generate with AI","Read it and change anything you like","Save to Drafts, or Send now"]},
-    {slug:"chase-quote", cat:"Leads & email", title:"Let Sy-nc chase a quote", dur:"0:13",
-     desc:"One tick and the follow-ups are handled until the customer replies.",
-     steps:["Tick Chase if no reply","It follows up after 2, 5 and 10 working days","It stops the moment they reply"]},
-    {slug:"build-quote", cat:"Quotes & invoices", title:"Build and send a quote", dur:"0:16",
-     desc:"A tidy PDF quote with your details, the customer's details and the VAT done for you.",
-     steps:["On the lead, click Create Quote","The customer's details are filled in","Add your line items","Totals and VAT work themselves out","Email it to the customer"]},
-    {slug:"send-invoice", cat:"Quotes & invoices", title:"Send an invoice", dur:"0:16",
-     desc:"Invoice straight from the job, then let Sy-nc chase the payment.",
-     steps:["Job done? Click Invoice","It's filled in from the lead","Add the work and the price","Save it and send it","Sy-nc chases payment for you"]},
-    {slug:"book-visit", cat:"Calendar", title:"Book a visit", dur:"0:17",
-     desc:"Surveys, meetings and job days, each one in your calendar.",
-     steps:["On the lead, click Add visit","Survey, meeting or job day","Set the date and time, add a note","It goes straight into your calendar","See every job on the Calendar page"]},
-    {slug:"call-log", cat:"Phone", title:"See who's called", dur:"0:12",
-     desc:"Every call to your Sy-nc Number, written up, with one tap to ring back.",
-     steps:["Open Phone to see every call","Each call is written up for you","Ring back, or open the lead"]},
-    {slug:"ai-receptionist", cat:"Phone", title:"Set up your AI receptionist", dur:"0:13",
-     desc:"Have the calls you miss answered in your business's name.",
-     steps:["Switch on the assistant","Add your business name and questions","Callers' details land on your board"]},
-    {slug:"text-back", cat:"Phone", title:"Text back missed callers", dur:"0:13",
-     desc:"Anyone you miss gets a text, and you can reply from your Sy-nc Number.",
-     steps:["Missed a call? Sy-nc texts them","Reply from your Sy-nc Number","Change the message in Phone settings"]},
-    {slug:"hours", cat:"Phone", title:"Set your hours and contacts", dur:"0:10",
-     desc:"Keep evenings free, and let family and suppliers straight through.",
-     steps:["Set the hours you take calls","Family and suppliers skip the assistant"]},
-    {slug:"reporting", cat:"Reports", title:"See your numbers", dur:"0:12",
-     desc:"What's in the pipeline, what's owed and where your jobs come from.",
-     steps:["Reporting shows your pipeline","What's owed, overdue and paid","Where your jobs come from"]}
-  ];
-
-  var grid = document.getElementById('grid'), filters = document.getElementById('filters'), q = document.getElementById('q');
-  var active = "All", shown = [];
-
-  function esc(s){ return s.replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-
-  function renderFilters(){
-    var all = ["All"].concat(CATS);
-    filters.innerHTML = all.map(function(c){
-      var n = c === "All" ? VIDEOS.length : VIDEOS.filter(function(v){ return v.cat === c; }).length;
-      return '<button role="tab" aria-selected="' + (c === active) + '" class="' + (c === active ? 'on' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '<span class="n">' + n + '</span></button>';
-    }).join("");
-  }
-
-  function render(){
-    var term = q.value.trim().toLowerCase();
-    shown = VIDEOS.filter(function(v){
-      var inCat = active === "All" || v.cat === active;
-      var hay = (v.title + " " + v.desc + " " + v.cat + " " + v.steps.join(" ")).toLowerCase();
-      return inCat && (!term || hay.indexOf(term) > -1);
-    });
-    grid.innerHTML = shown.map(function(v){
-      return '<button class="card" data-slug="' + v.slug + '">' +
-        '<div class="thumb"><img loading="lazy" src="assets/howto/' + v.slug + '.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">' + v.dur + '</span></div>' +
-        '<div class="body"><div class="cat">' + esc(v.cat) + '</div><h3>' + esc(v.title) + '</h3><p>' + esc(v.desc) + '</p></div></button>';
-    }).join("");
-    document.getElementById('empty').style.display = shown.length ? 'none' : 'block';
-  }
-
-  filters.addEventListener('click', function(e){
-    var b = e.target.closest('button'); if(!b) return;
-    active = b.getAttribute('data-cat'); renderFilters(); render();
-  });
-  q.addEventListener('input', render);
-  grid.addEventListener('click', function(e){
-    var c = e.target.closest('.card'); if(c) open(c.getAttribute('data-slug'));
-  });
-
-  /* PLAYER */
-  var dlg = document.getElementById('player'), vid = document.getElementById('p-video');
-  var prevB = document.getElementById('p-prev'), nextB = document.getElementById('p-next');
-  var current = null;
-  function list(){ return shown.length ? shown : VIDEOS; }
-  function open(slug){
-    var v = VIDEOS.filter(function(x){ return x.slug === slug; })[0]; if(!v) return;
-    current = v;
-    document.getElementById('p-cat').textContent = v.cat;
-    document.getElementById('p-title').textContent = v.title;
-    document.getElementById('p-steps').innerHTML = v.steps.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join("");
-    vid.poster = 'assets/howto/' + v.slug + '.jpg';
-    vid.src = 'assets/howto/' + v.slug + '.mp4';
-    var L = list(), i = L.indexOf(v);
-    prevB.hidden = i <= 0; nextB.hidden = i < 0 || i >= L.length - 1;
-    if(!prevB.hidden) prevB.querySelector('span').textContent = L[i-1].title;
-    if(!nextB.hidden) nextB.querySelector('span').textContent = L[i+1].title;
-    if(!dlg.open) dlg.showModal();
-    var p = vid.play(); if(p && p.catch) p.catch(function(){});
-    history.replaceState(null, "", "#" + v.slug);
-  }
-  function close(){ vid.pause(); vid.removeAttribute('src'); vid.load(); dlg.close(); }
-  dlg.addEventListener('close', function(){ vid.pause(); history.replaceState(null, "", location.pathname); });
-  document.getElementById('p-close').addEventListener('click', close);
-  dlg.addEventListener('click', function(e){ if(e.target === dlg) close(); });
-  prevB.addEventListener('click', function(){ var L = list(); open(L[L.indexOf(current) - 1].slug); });
-  nextB.addEventListener('click', function(){ var L = list(); open(L[L.indexOf(current) + 1].slug); });
-
-  renderFilters(); render();
-  function fromHash(){ if(location.hash.length > 1) open(decodeURIComponent(location.hash.slice(1))); }
-  window.addEventListener('hashchange', fromHash);
-  fromHash();
-</script>
-<script>document.querySelectorAll(".sn-links a").forEach(function(a){a.addEventListener("click",function(){var t=document.getElementById("sn-toggle");if(t)t.checked=false;});});</script>
+<div data-root style="font-family:'Poppins',sans-serif;color:var(--fg,#fff);background:var(--bg,#000);overflow-x:clip">
+<div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1"><div class="bgmark" style="width:1500px;right:-560px;top:20%;transform:rotate(-18deg)"></div><div class="bgmark" style="width:1100px;left:-420px;top:41%;transform:rotate(24deg)"></div><div class="bgmark" style="width:1800px;right:-760px;top:61%;transform:rotate(12deg)"></div><div class="bgmark" style="width:1200px;left:-380px;top:83%;transform:rotate(-28deg)"></div></div>
+<header style="font-family:'Poppins',sans-serif;background:var(--bg,#000);color:var(--fg,#fff);padding:14px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;box-sizing:border-box;min-height:84px"><a href="/" aria-label="Sy-nc home" style="display:inline-flex;align-items:center;min-height:44px"><img src="/assets/sync-lockup-reverse.png" alt="Sy-nc" style="height:38px;width:auto;display:var(--logo-dark,block)"><img src="/assets/sync-lockup-navy.png" alt="Sy-nc" style="height:38px;width:auto;display:var(--logo-light,none)"></a><nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:4px 28px"><a href="/#apps" style="color:var(--fg,#fff);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center">The app</a><a href="/receptionist" style="color:var(--fg,#fff);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center">AI receptionist</a><a href="/pricing" style="color:var(--fg,#fff);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center">Pricing</a><a href="/how-to" style="color:var(--fg,#fff);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center">How it works</a></nav><div style="display:flex;gap:10px"><a href="https://sy-nc.app" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--btn2-bg,rgba(0,0,0,.55));border:1px solid var(--line2,#3A3A3A);color:var(--fg,#fff);font-weight:500;font-size:16px;box-sizing:border-box;min-height:44px;padding:0 22px;font-size:15px;text-decoration:none">Log in</a><a href="https://sy-nc.app/auth/signup?utm_source=howto&amp;utm_medium=website" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--btn-bg,#fff);color:var(--btn-fg,#000);font-weight:600;font-size:16px;box-sizing:border-box;min-height:44px;padding:0 22px;font-size:15px;text-decoration:none">Start free</a></div></header>
+<main>
+<div data-hero="620" style="height:620px"><section style="position:sticky;top:0;height:620px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:80px 24px;box-sizing:border-box"><div aria-hidden="true" style="position:absolute;inset:0;will-change:transform,opacity;transform-origin:50% 46%;transform:scale(calc(1 + var(--p, 0) * 1.5)) rotate(calc(var(--p, 0) * -90deg));opacity:calc(1 - var(--p, 0) * 1.2)"><div class="inf" style="background: #6FAFA2;transform:scale(0.16);animation-delay:-0s"></div><div class="inf" style="background: var(--coral,#E3977C);transform:scale(0.3);animation-delay:-6s"></div><div class="inf" style="background: var(--infq,#2A4658);transform:scale(0.56);animation-delay:-12s"></div><div class="inf" style="background: #6FAFA2;transform:scale(1.05);animation-delay:-18s"></div><div class="inf" style="background: var(--coral,#E3977C);transform:scale(1.95);animation-delay:-24s"></div><div class="inf" style="background: var(--infq,#2A4658);transform:scale(3.6);animation-delay:-30s"></div></div><div class="hero-tile" aria-hidden="true" style="position:absolute;left:12%;top:18%;width:150px;height:110px;background:rgba(255,255,255,.9);border-radius:10px;z-index:1;will-change:transform;transform:translate(calc(var(--p, 0) * 110px), calc(var(--p, 0) * -420px)) scale(calc(1 + var(--p, 0) * 0.22))"></div><div class="hero-tile" aria-hidden="true" style="position:absolute;right:12%;bottom:16%;width:140px;height:120px;background:rgba(255,255,255,.9);border-radius:10px;z-index:1;will-change:transform;transform:translate(calc(var(--p, 0) * -140px), calc(var(--p, 0) * -160px)) scale(calc(1 + var(--p, 0) * 0.36))"></div><div class="hero-tile" aria-hidden="true" style="position:absolute;right:22%;top:10%;width:90px;height:80px;background:rgba(255,255,255,.16);border-radius:10px;z-index:1;will-change:transform;transform:translate(calc(var(--p, 0) * 150px), calc(var(--p, 0) * -240px)) scale(calc(1 + var(--p, 0) * 0.26))"></div><div style="position:relative;z-index:2;max-width:760px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;padding:56px clamp(20px,5vw,72px);background:radial-gradient(closest-side,var(--scrim,rgba(0,0,0,.94)) 62%,var(--scrim0,rgba(0,0,0,0)))"><p style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;margin:0;color:var(--accent-text, #6FAFA2);color:var(--fg,#fff)">How it works</p><h1 style="font-family:'Unbounded',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-0.02em;font-size:clamp(30px,4.4vw,58px);line-height:1.02;margin:0;color:var(--fg,#fff)">How-to videos</h1><p style="font-size:18px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0);color:var(--soft,#D6D6D6);max-width:600px">Every part of Sy-nc, shown in less time than it takes to boil a kettle.</p><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><a href="#guides" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--btn-bg,#fff);color:var(--btn-fg,#000);font-weight:600;font-size:16px;box-sizing:border-box">All videos</a><a href="/receptionist" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--btn2-bg,rgba(0,0,0,.55));border:1px solid var(--line2,#3A3A3A);color:var(--fg,#fff);font-weight:500;font-size:16px;box-sizing:border-box">The AI receptionist</a><a href="mailto:hello@sy-nc.co.uk" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--btn2-bg,rgba(0,0,0,.55));border:1px solid var(--line2,#3A3A3A);color:var(--fg,#fff);font-weight:500;font-size:16px;box-sizing:border-box">Ask a question</a></div></div></section></div><section style="padding:clamp(48px,6vw,88px) 24px"><div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;gap:48px;align-items:center"><div style="flex:1 1 320px;display:flex;flex-direction:column;gap:16px"><p style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;margin:0;color:var(--accent-text, #6FAFA2)">New to Sy-nc? Start here</p><h2 style="font-family:'Unbounded',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-0.02em;font-size:clamp(24px,3vw,40px);line-height:1.08;margin:0;color:var(--fg,#fff)">The whole app in 35 seconds</h2><p style="font-size:18px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0)">A tour of the board, the Phone page, the AI receptionist, AI replies and automatic chasing.</p></div><div style="flex:2 1 520px;position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line,#262626)"><video controls preload="none" playsinline poster="/assets/sync-fast-demo-poster.jpg" src="/assets/sync-fast-demo.mp4" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000"></video></div></div></section><section id="guides" style="padding:clamp(48px,6vw,88px) 24px;padding-top:0"><div style="max-width:1200px;margin:0 auto"><div style="display:flex;flex-direction:column;gap:16px;max-width:880px;margin-bottom:44px;"><p style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;margin:0;color:var(--accent-text, #6FAFA2)">Library</p><h2 style="font-family:'Unbounded',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-0.02em;font-size:clamp(24px,3vw,40px);line-height:1.08;margin:0;color:var(--fg,#fff)">Quick guides</h2><p style="font-size:18px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0)">Guides are short and captioned, so you can watch with the sound off.</p></div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px"><button type="button" data-cat="All" aria-pressed="true" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line2,#3A3A3A);font-size:15px;color:var(--fg,#fff);box-sizing:border-box;cursor:pointer;font-family:'Poppins',sans-serif;background: var(--fg,#fff);color: var(--bg,#000)">All</button><button type="button" data-cat="Getting started" aria-pressed="false" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line2,#3A3A3A);font-size:15px;color:var(--fg,#fff);box-sizing:border-box;cursor:pointer;font-family:'Poppins',sans-serif;background: var(--bg,#000);color: var(--fg,#fff)">Getting started</button><button type="button" data-cat="Leads &amp; email" aria-pressed="false" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line2,#3A3A3A);font-size:15px;color:var(--fg,#fff);box-sizing:border-box;cursor:pointer;font-family:'Poppins',sans-serif;background: var(--bg,#000);color: var(--fg,#fff)">Leads &amp; email</button><button type="button" data-cat="Quotes &amp; invoices" aria-pressed="false" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line2,#3A3A3A);font-size:15px;color:var(--fg,#fff);box-sizing:border-box;cursor:pointer;font-family:'Poppins',sans-serif;background: var(--bg,#000);color: var(--fg,#fff)">Quotes &amp; invoices</button><button type="button" data-cat="Calendar" aria-pressed="false" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line2,#3A3A3A);font-size:15px;color:var(--fg,#fff);box-sizing:border-box;cursor:pointer;font-family:'Poppins',sans-serif;background: var(--bg,#000);color: var(--fg,#fff)">Calendar</button><button type="button" data-cat="Phone" aria-pressed="false" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line2,#3A3A3A);font-size:15px;color:var(--fg,#fff);box-sizing:border-box;cursor:pointer;font-family:'Poppins',sans-serif;background: var(--bg,#000);color: var(--fg,#fff)">Phone</button><button type="button" data-cat="Reports" aria-pressed="false" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line2,#3A3A3A);font-size:15px;color:var(--fg,#fff);box-sizing:border-box;cursor:pointer;font-family:'Poppins',sans-serif;background: var(--bg,#000);color: var(--fg,#fff)">Reports</button></div><div style="display:flex;flex-wrap:wrap;gap:24px"><a href="/assets/howto/connect-email.mp4" target="_blank" rel="noopener" data-video-cat="Getting started" style="background:var(--card,#0D0D0D);border:1px solid var(--line,#262626);border-radius:20px;box-sizing:border-box;overflow:hidden;flex:1 1 320px;max-width:420px;display:flex;flex-direction:column;color:var(--fg,#fff)"><span style="position:relative;display:block"><img src="/assets/howto/connect-email.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"></path></svg></span><span style="position:absolute;right:12px;bottom:12px;background:#000;color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px">0:13</span></span><span style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text, #6FAFA2)">Getting started</span><span style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin:0;color:var(--fg,#fff)">Connect your email</span><span style="font-size:15.5px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0);font-size:14.5px">Link Gmail or Outlook so new enquiries land on your board by themselves.</span></span></a><a href="/assets/howto/leads-board.mp4" target="_blank" rel="noopener" data-video-cat="Getting started" style="background:var(--card,#0D0D0D);border:1px solid var(--line,#262626);border-radius:20px;box-sizing:border-box;overflow:hidden;flex:1 1 320px;max-width:420px;display:flex;flex-direction:column;color:var(--fg,#fff)"><span style="position:relative;display:block"><img src="/assets/howto/leads-board.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"></path></svg></span><span style="position:absolute;right:12px;bottom:12px;background:#000;color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px">0:15</span></span><span style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text, #6FAFA2)">Getting started</span><span style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin:0;color:var(--fg,#fff)">Find your way around the board</span><span style="font-size:15.5px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0);font-size:14.5px">Your numbers, filters and the NEXT column that tells you what to do.</span></span></a><a href="/assets/howto/add-lead.mp4" target="_blank" rel="noopener" data-video-cat="Leads &amp; email" style="background:var(--card,#0D0D0D);border:1px solid var(--line,#262626);border-radius:20px;box-sizing:border-box;overflow:hidden;flex:1 1 320px;max-width:420px;display:flex;flex-direction:column;color:var(--fg,#fff)"><span style="position:relative;display:block"><img src="/assets/howto/add-lead.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"></path></svg></span><span style="position:absolute;right:12px;bottom:12px;background:#000;color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px">0:14</span></span><span style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text, #6FAFA2)">Leads &amp; email</span><span style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin:0;color:var(--fg,#fff)">Add a lead by hand</span><span style="font-size:15.5px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0);font-size:14.5px">Someone rang your own mobile or stopped you on a job? Pop them on the board.</span></span></a><a href="/assets/howto/ai-reply.mp4" target="_blank" rel="noopener" data-video-cat="Leads &amp; email" style="background:var(--card,#0D0D0D);border:1px solid var(--line,#262626);border-radius:20px;box-sizing:border-box;overflow:hidden;flex:1 1 320px;max-width:420px;display:flex;flex-direction:column;color:var(--fg,#fff)"><span style="position:relative;display:block"><img src="/assets/howto/ai-reply.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"></path></svg></span><span style="position:absolute;right:12px;bottom:12px;background:#000;color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px">0:15</span></span><span style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text, #6FAFA2)">Leads &amp; email</span><span style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin:0;color:var(--fg,#fff)">Reply to an enquiry with AI</span><span style="font-size:15.5px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0);font-size:14.5px">Get a friendly reply written in seconds, ready to check and send.</span></span></a><a href="/assets/howto/chase-quote.mp4" target="_blank" rel="noopener" data-video-cat="Leads &amp; email" style="background:var(--card,#0D0D0D);border:1px solid var(--line,#262626);border-radius:20px;box-sizing:border-box;overflow:hidden;flex:1 1 320px;max-width:420px;display:flex;flex-direction:column;color:var(--fg,#fff)"><span style="position:relative;display:block"><img src="/assets/howto/chase-quote.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"></path></svg></span><span style="position:absolute;right:12px;bottom:12px;background:#000;color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px">0:13</span></span><span style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text, #6FAFA2)">Leads &amp; email</span><span style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin:0;color:var(--fg,#fff)">Let Sy-nc chase a quote</span><span style="font-size:15.5px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0);font-size:14.5px">One tick and the follow-ups are handled until the customer replies.</span></span></a><a href="/assets/howto/build-quote.mp4" target="_blank" rel="noopener" data-video-cat="Quotes &amp; invoices" style="background:var(--card,#0D0D0D);border:1px solid var(--line,#262626);border-radius:20px;box-sizing:border-box;overflow:hidden;flex:1 1 320px;max-width:420px;display:flex;flex-direction:column;color:var(--fg,#fff)"><span style="position:relative;display:block"><img src="/assets/howto/build-quote.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"></path></svg></span><span style="position:absolute;right:12px;bottom:12px;background:#000;color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px">0:16</span></span><span style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text, #6FAFA2)">Quotes &amp; invoices</span><span style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin:0;color:var(--fg,#fff)">Build and send a quote</span><span style="font-size:15.5px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0);font-size:14.5px">A tidy PDF quote with your details, the customer’s details and the VAT done for you.</span></span></a><a href="/assets/howto/send-invoice.mp4" target="_blank" rel="noopener" data-video-cat="Quotes &amp; invoices" style="background:var(--card,#0D0D0D);border:1px solid var(--line,#262626);border-radius:20px;box-sizing:border-box;overflow:hidden;flex:1 1 320px;max-width:420px;display:flex;flex-direction:column;color:var(--fg,#fff)"><span style="position:relative;display:block"><img src="/assets/howto/send-invoice.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"></path></svg></span><span style="position:absolute;right:12px;bottom:12px;background:#000;color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px">0:16</span></span><span style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text, #6FAFA2)">Quotes &amp; invoices</span><span style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin:0;color:var(--fg,#fff)">Send an invoice</span><span style="font-size:15.5px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0);font-size:14.5px">Invoice straight from the job, then let Sy-nc chase the payment.</span></span></a><a href="/assets/howto/book-visit.mp4" target="_blank" rel="noopener" data-video-cat="Calendar" style="background:var(--card,#0D0D0D);border:1px solid var(--line,#262626);border-radius:20px;box-sizing:border-box;overflow:hidden;flex:1 1 320px;max-width:420px;display:flex;flex-direction:column;color:var(--fg,#fff)"><span style="position:relative;display:block"><img src="/assets/howto/book-visit.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"></path></svg></span><span style="position:absolute;right:12px;bottom:12px;background:#000;color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px">0:17</span></span><span style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text, #6FAFA2)">Calendar</span><span style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin:0;color:var(--fg,#fff)">Book a visit</span><span style="font-size:15.5px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0);font-size:14.5px">Surveys, meetings and job days, each one in your calendar.</span></span></a><a href="/assets/howto/call-log.mp4" target="_blank" rel="noopener" data-video-cat="Phone" style="background:var(--card,#0D0D0D);border:1px solid var(--line,#262626);border-radius:20px;box-sizing:border-box;overflow:hidden;flex:1 1 320px;max-width:420px;display:flex;flex-direction:column;color:var(--fg,#fff)"><span style="position:relative;display:block"><img src="/assets/howto/call-log.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"></path></svg></span><span style="position:absolute;right:12px;bottom:12px;background:#000;color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px">0:12</span></span><span style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text, #6FAFA2)">Phone</span><span style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin:0;color:var(--fg,#fff)">See who’s called</span><span style="font-size:15.5px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0);font-size:14.5px">Every call to your Sy-nc Number, written up, with one tap to ring back.</span></span></a><a href="/assets/howto/ai-receptionist.mp4" target="_blank" rel="noopener" data-video-cat="Phone" style="background:var(--card,#0D0D0D);border:1px solid var(--line,#262626);border-radius:20px;box-sizing:border-box;overflow:hidden;flex:1 1 320px;max-width:420px;display:flex;flex-direction:column;color:var(--fg,#fff)"><span style="position:relative;display:block"><img src="/assets/howto/ai-receptionist.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"></path></svg></span><span style="position:absolute;right:12px;bottom:12px;background:#000;color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px">0:13</span></span><span style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text, #6FAFA2)">Phone</span><span style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin:0;color:var(--fg,#fff)">Set up your AI receptionist</span><span style="font-size:15.5px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0);font-size:14.5px">Have the calls you miss answered in your business’s name.</span></span></a><a href="/assets/howto/text-back.mp4" target="_blank" rel="noopener" data-video-cat="Phone" style="background:var(--card,#0D0D0D);border:1px solid var(--line,#262626);border-radius:20px;box-sizing:border-box;overflow:hidden;flex:1 1 320px;max-width:420px;display:flex;flex-direction:column;color:var(--fg,#fff)"><span style="position:relative;display:block"><img src="/assets/howto/text-back.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"></path></svg></span><span style="position:absolute;right:12px;bottom:12px;background:#000;color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px">0:13</span></span><span style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text, #6FAFA2)">Phone</span><span style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin:0;color:var(--fg,#fff)">Text back missed callers</span><span style="font-size:15.5px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0);font-size:14.5px">Anyone you miss gets a text, and you can reply from your Sy-nc Number.</span></span></a><a href="/assets/howto/hours.mp4" target="_blank" rel="noopener" data-video-cat="Phone" style="background:var(--card,#0D0D0D);border:1px solid var(--line,#262626);border-radius:20px;box-sizing:border-box;overflow:hidden;flex:1 1 320px;max-width:420px;display:flex;flex-direction:column;color:var(--fg,#fff)"><span style="position:relative;display:block"><img src="/assets/howto/hours.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"></path></svg></span><span style="position:absolute;right:12px;bottom:12px;background:#000;color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px">0:10</span></span><span style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text, #6FAFA2)">Phone</span><span style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin:0;color:var(--fg,#fff)">Set your hours and contacts</span><span style="font-size:15.5px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0);font-size:14.5px">Keep evenings free, and let family and suppliers straight through.</span></span></a><a href="/assets/howto/reporting.mp4" target="_blank" rel="noopener" data-video-cat="Reports" style="background:var(--card,#0D0D0D);border:1px solid var(--line,#262626);border-radius:20px;box-sizing:border-box;overflow:hidden;flex:1 1 320px;max-width:420px;display:flex;flex-direction:column;color:var(--fg,#fff)"><span style="position:relative;display:block"><img src="/assets/howto/reporting.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"></path></svg></span><span style="position:absolute;right:12px;bottom:12px;background:#000;color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px">0:12</span></span><span style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text, #6FAFA2)">Reports</span><span style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin:0;color:var(--fg,#fff)">See your numbers</span><span style="font-size:15.5px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0);font-size:14.5px">What’s in the pipeline, what’s owed and where your jobs come from.</span></span></a></div></div></section><section style="padding:clamp(48px,6vw,88px) 24px;padding-top:0"><div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px"><div style="background:var(--card,#0D0D0D);border:1px solid var(--line,#262626);border-radius:20px;box-sizing:border-box;padding:28px;flex:1 1 300px;display:flex;flex-direction:column;gap:12px;align-items:flex-start"><h3 style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin:0;color:var(--fg,#fff)">Still stuck?</h3><p style="font-size:15.5px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0)">Tap Support in the bottom corner of the app and you’ll reach a real person.</p><a href="https://sy-nc.app" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--btn2-bg,rgba(0,0,0,.55));border:1px solid var(--line2,#3A3A3A);color:var(--fg,#fff);font-weight:500;font-size:16px;box-sizing:border-box;margin-top:auto">Open Sy-nc →</a></div><div style="background:var(--card,#0D0D0D);border:1px solid var(--line,#262626);border-radius:20px;box-sizing:border-box;padding:28px;flex:1 1 300px;display:flex;flex-direction:column;gap:12px;align-items:flex-start"><h3 style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin:0;color:var(--fg,#fff)">Rather be shown?</h3><p style="font-size:15.5px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0)">Book a 15-minute phone setup and we’ll show you the task you’re stuck on.</p><a href="/#demo" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--btn2-bg,rgba(0,0,0,.55));border:1px solid var(--line2,#3A3A3A);color:var(--fg,#fff);font-weight:500;font-size:16px;box-sizing:border-box;margin-top:auto">Ask for a call back →</a></div><div style="background:var(--card,#0D0D0D);border:1px solid var(--line,#262626);border-radius:20px;box-sizing:border-box;padding:28px;flex:1 1 300px;display:flex;flex-direction:column;gap:12px;align-items:flex-start"><h3 style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin:0;color:var(--fg,#fff)">Want a video we haven’t made?</h3><p style="font-size:15.5px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0)">Tell us what you’re trying to do and we’ll add a guide.</p><a href="mailto:hello@sy-nc.co.uk" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--btn2-bg,rgba(0,0,0,.55));border:1px solid var(--line2,#3A3A3A);color:var(--fg,#fff);font-weight:500;font-size:16px;box-sizing:border-box;margin-top:auto">Email us →</a></div></div></section><section style="padding:clamp(48px,6vw,88px) 24px"><div style="max-width:1200px;margin:0 auto;position:relative;overflow:hidden;border-radius:28px;background: #6FAFA2;color:#000;padding:clamp(40px,7vw,88px) clamp(24px,5vw,72px);display:flex;flex-direction:column;gap:20px;align-items:flex-start"><h2 style="font-family:'Unbounded',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-0.02em;font-size:clamp(24px,3vw,40px);line-height:1.08;margin:0;color:var(--fg,#fff);color:#000;max-width:800px">Not using Sy-nc yet?</h2><p style="font-size:18px;line-height:1.6;margin:0;color:var(--muted,#B0B0B0);color:#0A0A0A;max-width:620px">21 days free on the top plan.</p><a href="https://sy-nc.app/auth/signup?utm_source=howto&amp;utm_medium=website" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--btn-bg,#fff);color:var(--btn-fg,#000);font-weight:600;font-size:16px;box-sizing:border-box;background:#000;color:#fff">Start free</a><p style="margin:0;font-size:14px;color:#0A0A0A">No card needed · No contract · Cancel any time</p></div></section>
+</main>
+<footer style="font-family:'Poppins',sans-serif;background:var(--bg,#000);color:var(--fg,#fff);border-top:1px solid var(--line,#262626);overflow:hidden"><div style="max-width:1200px;margin:0 auto;padding:64px 24px 40px;display:flex;flex-wrap:wrap;gap:40px 48px"><div style="flex:2 1 280px;display:flex;flex-direction:column;gap:14px"><img src="/assets/sync-lockup-reverse.png" alt="Sy-nc" style="height:40px;width:auto;align-self:flex-start;display:var(--logo-dark,block)"><img src="/assets/sync-lockup-navy.png" alt="Sy-nc" style="height:40px;width:auto;align-self:flex-start;display:var(--logo-light,none)"><p style="margin:0;font-size:15px;color:var(--muted,#B0B0B0)">Everything, connected.</p><a href="mailto:hello@sy-nc.co.uk" style="color:var(--fg,#fff);font-size:15px;min-height:44px;display:inline-flex;align-items:center;align-self:flex-start">hello@sy-nc.co.uk</a></div><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 150px"><p style="margin:0 0 8px;font-weight:600;font-size:15px;color:var(--fg,#fff)">Product</p><a href="/#apps" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">The app</a><a href="/receptionist" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">AI receptionist</a><a href="/pricing" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">Pricing</a></div><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 150px"><p style="margin:0 0 8px;font-weight:600;font-size:15px;color:var(--fg,#fff)">Learn</p><a href="/how-to" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">How it works</a><a href="/how-to" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">How-to videos</a><a href="/#demo" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">Book a demo</a></div><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 150px"><p style="margin:0 0 8px;font-weight:600;font-size:15px;color:var(--fg,#fff)">Account</p><a href="https://sy-nc.app" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">Log in</a><a href="https://sy-nc.app/auth/signup?utm_source=howto&amp;utm_medium=website" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">Start free</a></div><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 150px"><p style="margin:0 0 8px;font-weight:600;font-size:15px;color:var(--fg,#fff)">Legal</p><a href="/privacy" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">Privacy Policy</a><a href="/terms" style="color:var(--muted,#B0B0B0);text-decoration:none;font-size:14px;min-height:32px;display:inline-flex;align-items:center">Terms of Service</a></div></div><p style="max-width:1200px;margin:0 auto;padding:0 24px 28px;font-size:13px;color:var(--muted,#B0B0B0);box-sizing:border-box">© 2026 Sy-nc</p><div aria-hidden="true" style="font-family:'Unbounded',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(34px,9vw,134px);line-height:.86;white-space:nowrap;padding:0 16px;margin-bottom:-0.2em;color:var(--accent-text, #6FAFA2)">Everything,<br>connected.</div></footer>
+</div>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
