@@ -50,11 +50,13 @@
   var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (hero && !still) {
     var base = Number(hero.getAttribute('data-hero')) || 780;
-    hero.style.height = (base + 900) + 'px';
+    var phone = window.matchMedia('(max-width: 820px)');
     var raf = 0;
     var tick = function () {
       raf = 0;
-      var span = Math.max(hero.offsetHeight - base, 0) || base;
+      // Phones: no pinned scrolling; the animation simply plays out as the hero scrolls away.
+      hero.style.height = phone.matches ? '' : (base + 900) + 'px';
+      var span = phone.matches ? hero.offsetHeight : (Math.max(hero.offsetHeight - base, 0) || base);
       var p = Math.min(Math.max(-hero.getBoundingClientRect().top / span, 0), 1);
       hero.style.setProperty('--p', p.toFixed(4));
     };
