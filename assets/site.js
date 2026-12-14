@@ -229,6 +229,133 @@
     start();
   })();
 
+  // ---- AI receptionist page: live call demo (spec 27) ----
+  // The section stays hidden unless the Sy-nc app says the demo is switched on.
+  // A visitor enters their mobile and ticks the box; the assistant rings them, and
+  // what it hears is drawn on the page as a lead card for two minutes.
+  (function () {
+    var box = document.querySelector('[data-live-demo]');
+    if (!box || !window.fetch) return;
+    var API = 'https://sy-nc.app/api/web-demo';
+    var POLL_MS = 2000;
+    var GIVE_UP_MS = 15 * 60 * 1000;
+    var form = box.querySelector('form');
+    var mobile = form.querySelector('input[name="mobile"]');
+    var consent = form.querySelector('input[name="consent"]');
+    var button = form.querySelector('button[type="submit"]');
+    var errorLine = box.querySelector('[data-demo-error]');
+    var note = box.querySelector('[data-demo-note]');
+    var clock = box.querySelector('[data-demo-clock]');
+    var bar = box.querySelector('[data-demo-bar]');
+    var NOTES = { form: 'Waiting for your call', calling: 'On the call', card: '1 new lead', done: 'Cleared' };
+    var session = null, pollTimer = 0, tickTimer = 0, secondsLeft = 0, startedAt = 0, cardShown = false;
+
+    var each = function (sel, fn) { Array.prototype.forEach.call(box.querySelectorAll(sel), fn); };
+    var show = function (state) {
+      each('[data-demo-state]', function (el) { el.hidden = el.getAttribute('data-demo-state') !== state; });
+      each('[data-demo-panel]', function (el) { el.hidden = el.getAttribute('data-demo-panel') !== state; });
+      note.textContent = NOTES[state] || '';
+    };
+    var fail = function (text) { errorLine.textContent = text; errorLine.hidden = !text; };
+    var digits = function () { return mobile.value.replace(/\D/g, ''); };
+    var ready = function () { var d = digits(); return consent.checked && d.length >= 10 && d.length <= 13; };
+    var refresh = function () { var ok = ready(); button.disabled = !ok; button.style.opacity = ok ? '1' : '.45'; };
+    mobile.addEventListener('input', function () { fail(''); refresh(); });
+    consent.addEventListener('change', function () { fail(''); refresh(); });
+
+    var stop = function () { window.clearTimeout(pollTimer); window.clearInterval(tickTimer); pollTimer = 0; tickTimer = 0; };
+    var finish = function (title, text) {
+      stop(); session = null;
+      if (title) box.querySelector('[data-demo-done-title]').textContent = title;
+      if (text) box.querySelector('[data-demo-done-text]').textContent = text;
+      show('done');
+    };
+    var drawClock = function () {
+      var s = Math.max(0, secondsLeft);
+      clock.textContent = Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60);
+      bar.style.width = Math.round((s / 120) * 100) + '%';
+    };
+    var drawCard = function (card) {
+      // Text only, never markup: these are words a stranger said on a phone call.
+      each('[data-demo-field]', function (el) {
+        var key = el.getAttribute('data-demo-field');
+        var value = card && typeof card[key] === 'string' ? card[key] : '';
+        if (key === 'name') { el.textContent = value || 'New lead'; return; }
+        el.textContent = value;
+      });
+      each('[data-demo-row]', function (el) {
+        var value = card && card[el.getAttribute('data-demo-row')];
+        el.hidden = !(typeof value === 'string' && value);
+      });
+    };
+    var onCard = function (view) {
+      drawCard(view.card);
+      secondsLeft = Number(view.secondsLeft) || 0;
+      drawClock();
+      if (cardShown) return;
+      cardShown = true;
+      show('card');
+      // On a phone the board sits below the words, so bring it into view.
+      var board = box.querySelector('[data-demo-board]');
+      if (board.scrollIntoView && window.matchMedia && window.matchMedia('(max-width: 820px)').matches) {
+        try { board.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); } catch (e) { board.scrollIntoView(); }
+      }
+      tickTimer = window.setInterval(function () {
+        secondsLeft -= 1; drawClock();
+        if (secondsLeft <= 0) finish();
+      }, 1000);
+    };
+    var poll = function () {
+      if (!session) return;
+      if (Date.now() - startedAt > GIVE_UP_MS) { finish('That took a while', 'We lost track of the call. You can start free now, or book a free walkthrough and we will show you round.'); return; }
+      fetch(API + '/session?id=' + encodeURIComponent(session.id) + '&token=' + encodeURIComponent(session.token), { mode: 'cors', cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (view) {
+          if (!session || !view) return;
+          if (view.state === 'card') onCard(view);
+          else if (view.state === 'cleared') { finish(); return; }
+          else if (view.state === 'unanswered') { finish('We couldn’t reach you', 'We rang but didn’t get through. You can try again tomorrow, start free now, or book a free walkthrough.'); return; }
+          else if (view.state === 'ended') { finish('Thanks for trying it', 'The call ended before there was enough to put on the board. Start free and try it with your own number, or book a free walkthrough.'); return; }
+          else if (view.state === 'failed' || view.state === 'gone') { finish('That didn’t work', 'Sorry, the call couldn’t be placed. Start free now, or book a free walkthrough and we will show you round.'); return; }
+          pollTimer = window.setTimeout(poll, POLL_MS);
+        })
+        .catch(function () { if (session) pollTimer = window.setTimeout(poll, POLL_MS * 2); });
+    };
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!ready() || session) return;
+      fail('');
+      button.disabled = true; button.style.opacity = '.45';
+      var label = button.textContent; button.textContent = 'Calling…';
+      var reset = function (text) { button.textContent = label; fail(text); refresh(); };
+      fetch(API, {
+        method: 'POST', mode: 'cors', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mobile: mobile.value, consent: true, website: form.querySelector('input[name="website"]').value })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (b) {
+          if (!b || !b.ok || !b.id || !b.token) { reset((b && b.message) || 'Sorry, that didn’t work. Please try again in a minute.'); return; }
+          button.textContent = label;
+          session = { id: b.id, token: b.token }; startedAt = Date.now(); cardShown = false;
+          show('calling');
+          pollTimer = window.setTimeout(poll, POLL_MS);
+        })
+        .catch(function () { reset('Sorry, that didn’t work. Please try again in a minute.'); });
+    });
+    box.querySelector('[data-demo-clear]').addEventListener('click', function () { finish(); });
+
+    // Only show the section when the app says the demo is switched on.
+    fetch(API, { mode: 'cors', cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (b) {
+        if (!b || !b.available) return;
+        box.hidden = false;
+        Array.prototype.forEach.call(document.querySelectorAll('[data-live-demo-link]'), function (a) { a.hidden = false; });
+      })
+      .catch(function () { /* the app is unreachable: leave the demo hidden */ });
+  })();
+
   // ---- Floating "Book your free demo" button, bottom right on every page ----
   // Goes to the demo form on the home page; tucks away while that form is on screen.
   (function () {
