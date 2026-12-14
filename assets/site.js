@@ -174,14 +174,64 @@
       });
     })(forms[f]);
   }
-  // ---- Background infinity marks: slow drift, fade and zoom, leaning towards the pointer ----
-  // Runs on the marketing pages. The legal pages stay still (they are for reading), and so
-  // does everything for visitors who have asked their device to reduce motion.
+  // ---- Background infinity marks: drifting, fading and zooming, leaning towards the pointer ----
+  // The same recipe on every page: the large marks already in the page, plus a scatter of
+  // smaller ones in mixed sizes added here. Nothing moves for visitors who have asked their
+  // device to reduce motion; they simply get the large marks, standing still.
   (function () {
-    var marks = Array.prototype.slice.call(document.querySelectorAll('.bgmark'));
-    if (!marks.length || still || !window.requestAnimationFrame) return;
-    if (/^\/(privacy|terms|test)(\/|\.|$)/.test(window.location.pathname)) return;
+    var big = Array.prototype.slice.call(document.querySelectorAll('.bgmark'));
+    if (!big.length || still || !window.requestAnimationFrame) return;
+    if (/^\/test(\/|$)/.test(window.location.pathname)) return;
+    var layer = big[0].parentNode;
+    var small = !!(window.matchMedia && window.matchMedia('(max-width: 820px)').matches);
     var canHover = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+
+    // A fixed seed, so the scatter is the same on every visit and never jumps about between pages.
+    var seed = 20261214;
+    var rand = function () {
+      seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    var between = function (lo, hi) { return lo + rand() * (hi - lo); };
+
+    // The large marks keep their place in the page and move gently.
+    var items = big.map(function (el, i) {
+      var turn = /rotate\((-?[\d.]+)deg\)/.exec(el.style.transform || '');
+      return {
+        el: el, turn: turn ? parseFloat(turn[1]) : 0, x: 0, y: 0, seen: true,
+        pull: [0.22, 0.12, 0.3, 0.16][i % 4], period: [6000, 4200, 5200, 7400][i % 4], phase: i * 1.7,
+        drift: 80, dx: 3600 + i * 300, dy: 5200 - i * 300, min: 0.92, max: 1.12, low: 0.35, peak: 1
+      };
+    });
+
+    // The scatter: three or four to a screen down the page, in sizes from small to medium.
+    // On pages with the animated hero it starts below the hero, which has its own moving marks.
+    var height = layer.offsetHeight || document.documentElement.scrollHeight;
+    var heroBox = document.querySelector('[data-hero]');
+    var start = heroBox ? Math.min(heroBox.offsetHeight + 80, height * 0.5) : 60;
+    var SIZES = small ? [56, 76, 104, 140, 190] : [84, 120, 170, 240, 330, 430];
+    var count = Math.max(small ? 5 : 8, Math.min(small ? 30 : 40, Math.round((height - start) / (small ? 340 : 230))));
+    for (var n = 0; n < count; n++) {
+      var size = SIZES[Math.floor(rand() * SIZES.length)];
+      var el = document.createElement('div');
+      el.className = 'bgmark';
+      el.style.width = size + 'px';
+      // Alternate sides loosely so the scatter never bunches up in one column.
+      el.style.left = (n % 2 ? between(52, 92) : between(-2, 44)).toFixed(1) + '%';
+      el.style.top = (start + (n + between(0.15, 0.85)) * ((height - start) / count)).toFixed(0) + 'px';
+      el.style.opacity = '0';
+      layer.appendChild(el);
+      var depth = 1 - size / 430; // smaller marks sit "nearer" and follow the pointer more
+      items.push({
+        el: el, turn: between(-38, 38), x: 0, y: 0, seen: true,
+        pull: 0.1 + depth * 0.34, period: between(3200, 7800), phase: between(0, 6.28),
+        drift: between(60, 130), dx: between(2200, 4800), dy: between(2600, 5400),
+        min: between(0.7, 0.9), max: between(1.1, 1.35), low: 0, peak: between(0.55, 1)
+      });
+    }
+
     var aimX = 0, aimY = 0;
     if (canHover) {
       window.addEventListener('pointermove', function (e) {
@@ -189,18 +239,7 @@
         aimY = e.clientY - window.innerHeight / 2;
       }, { passive: true });
     }
-    // One setting per mark, so they never move, fade or zoom in step with each other.
-    var SETTINGS = [
-      { pull: 0.22, period: 6000, phase: 0, drift: 80, dx: 3600, dy: 5200, min: 0.92, max: 1.12, low: 0.35 },
-      { pull: 0.12, period: 4200, phase: 1.7, drift: 70, dx: 2800, dy: 4400, min: 0.85, max: 1.15, low: 0.2 },
-      { pull: 0.3, period: 5200, phase: 3.4, drift: 76, dx: 3200, dy: 4000, min: 0.88, max: 1.18, low: 0.2 },
-      { pull: 0.16, period: 7400, phase: 5, drift: 64, dx: 4000, dy: 4800, min: 0.85, max: 1.1, low: 0.2 }
-    ];
-    var items = marks.map(function (el, i) {
-      var turn = /rotate\((-?[\d.]+)deg\)/.exec(el.style.transform || '');
-      el.style.willChange = 'transform, opacity';
-      return { el: el, turn: turn ? parseFloat(turn[1]) : 0, x: 0, y: 0, seen: true, s: SETTINGS[i % SETTINGS.length] };
-    });
+    items.forEach(function (it) { it.el.style.willChange = 'transform, opacity'; });
     // Only marks on or near the screen are moved.
     if ('IntersectionObserver' in window) {
       var watcher = new IntersectionObserver(function (entries) {
@@ -213,20 +252,20 @@
     var frame = 0;
     var step = function (t) {
       for (var k = 0; k < items.length; k++) {
-        var it = items[k], s = it.s;
+        var it = items[k];
         if (!it.seen) continue;
-        var wave = (Math.sin(t / s.period + s.phase) + 1) / 2;
-        it.x += (aimX * s.pull + Math.sin(t / s.dx + s.phase) * s.drift - it.x) * 0.02;
-        it.y += (aimY * s.pull + Math.cos(t / s.dy + s.phase) * s.drift * 0.6 - it.y) * 0.02;
-        it.el.style.opacity = (s.low + wave * (1 - s.low)).toFixed(3);
-        it.el.style.transform = 'translate(' + it.x.toFixed(1) + 'px,' + it.y.toFixed(1) + 'px) rotate(' + it.turn + 'deg) scale(' + (s.min + wave * (s.max - s.min)).toFixed(3) + ')';
+        var wave = (Math.sin(t / it.period + it.phase) + 1) / 2;
+        it.x += (aimX * it.pull + Math.sin(t / it.dx + it.phase) * it.drift - it.x) * 0.02;
+        it.y += (aimY * it.pull + Math.cos(t / it.dy + it.phase) * it.drift * 0.6 - it.y) * 0.02;
+        it.el.style.opacity = ((it.low + wave * (1 - it.low)) * it.peak).toFixed(3);
+        it.el.style.transform = 'translate(' + it.x.toFixed(1) + 'px,' + it.y.toFixed(1) + 'px) rotate(' + it.turn.toFixed(1) + 'deg) scale(' + (it.min + wave * (it.max - it.min)).toFixed(3) + ')';
       }
       frame = window.requestAnimationFrame(step);
     };
-    var start = function () { if (!frame) frame = window.requestAnimationFrame(step); };
-    var stop = function () { if (frame) { window.cancelAnimationFrame(frame); frame = 0; } };
-    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
-    start();
+    var go = function () { if (!frame) frame = window.requestAnimationFrame(step); };
+    var halt = function () { if (frame) { window.cancelAnimationFrame(frame); frame = 0; } };
+    document.addEventListener('visibilitychange', function () { if (document.hidden) halt(); else go(); });
+    go();
   })();
 
   // ---- Floating "Book your free demo" button, bottom right on every page ----
